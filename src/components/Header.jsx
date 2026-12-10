@@ -1,0 +1,93 @@
+import { Search, Heart, UserRound, ShoppingCart, ChevronDown, Menu } from 'lucide-react';
+
+export default function Header({ cartCount, search, onSearchChange }) {
+  return (
+    <>
+      {/* Верхня сервісна смуга: місто, інформаційні посилання та контакти. */}
+      <div className="topbar">
+        <div className="container topbar__inner">
+          <div className="topbar__left">
+            <span>📍 Одеса</span>
+            <a href="#delivery">Доставка і оплата</a>
+            <a href="#returns">Повернення</a>
+            <a href="#how">Як працювати з дропом</a>
+            <a href="#blog">Блог</a>
+            <a href="#contacts">Контакти</a>
+          </div>
+          <div className="topbar__right">
+            <span>🇺🇦 Сьогоднішня відправка — замовляйте до 16:00</span>
+            <span>+38 (0XX) XXX-XX-XX</span>
+            <span className="lang">UA EN</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Основна шапка сайту. Пошук зараз фільтрує локальні демо-товари. */}
+      <header className="header">
+        <div className="container header__main">
+          <a className="brand" href="#">
+            <span className="brand__mark">▶</span>
+            <span>
+              Drop<span>Up</span>
+            </span>
+          </a>
+          <button className="catalog-button">
+            <Menu size={17} /> Каталог товарів
+          </button>
+          <div className="searchbar">
+            <button className="searchbar__category">
+              Усі категорії <ChevronDown size={13} />
+            </button>
+            <input
+              value={search}
+              onChange={(event) => onSearchChange(event.target.value)}
+              placeholder="Пошук серед 12 000+ товарів..."
+              aria-label="Пошук товарів"
+            />
+            <button className="searchbar__submit" aria-label="Знайти">
+              <Search size={17} /> Знайти
+            </button>
+          </div>
+          <div className="header__actions">
+            <button className="header-action">
+              <span className="action-icon">
+                <Heart size={19} />
+                <i>0</i>
+              </span>
+              <small>Обране</small>
+            </button>
+            <button className="header-action">
+              <UserRound size={20} />
+              <small>Кабінет</small>
+            </button>
+            <button className="header-action">
+              <span className="action-icon">
+                <ShoppingCart size={19} />
+                {cartCount > 0 && <i>{cartCount}</i>}
+              </span>
+              <small>Кошик</small>
+            </button>
+            <button className="mobile-menu">
+              <Menu />
+            </button>
+          </div>
+        </div>
+        <nav className="container nav">
+          <a className="nav__sale" href="#products">
+            🔥 Акції
+          </a>
+          <a href="#new">Новинки</a>
+          <a href="#hits">Хіти продажів</a>
+          <a href="#categories">Техніка для кухні</a>
+          <a href="#categories">Товари для дому</a>
+          <a href="#categories">Електроніка</a>
+          <a href="#categories">Ліхтарі та павербанки</a>
+          <a href="#categories">Дитячі товари</a>
+          <a className="nav__download" href="#download">
+            ⬇ Вивантаження XML / YML
+          </a>
+        </nav>
+      </header>
+    </>
+  );
+}
