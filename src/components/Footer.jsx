@@ -1,4 +1,5 @@
 import { Send, Instagram, Facebook, Youtube } from 'lucide-react';
+import logo from '../assets/logo.PNG';
 
 const columns = [
   [
@@ -33,11 +34,8 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer__main">
         <div className="footer__brand">
-          <a className="brand brand--footer" href="#">
-            <span className="brand__mark">▶</span>
-            <span>
-              Drop<span>Up</span>
-            </span>
+          <a className="brand" href="#">
+            <img src={logo} className="brand__mark" alt="logo" />
           </a>
           <p>
             Дропшипінг та гурт від прямого постачальника. Доставка по всій Україні: Київ, Львів,

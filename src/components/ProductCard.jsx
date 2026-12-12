@@ -27,20 +27,20 @@ export default function ProductCard({ product, favorite, onToggleFavorite, onAdd
         <small className="sku">Арт. DP-{String(product.id).padStart(4, '0')}</small>
         <div className="product-prices">
           <div>
-            <small>Для дропу</small>
+            <small>Дроп ціна</small>
             <b>
               {product.price.toLocaleString('uk-UA')} <small>грн</small>
             </b>
           </div>
-          <del>{product.oldPrice.toLocaleString('uk-UA')} грн</del>
+          {/* <del>{product.oldPrice.toLocaleString('uk-UA')} грн</del> */}
         </div>
-        <div className="profit">
+        {/* <div className="profit">
           <span>Ваш заробіток</span>
           <b>+{product.margin} грн</b>
           <button onClick={onAddToCart} aria-label="Додати до кошика">
             <ShoppingCart size={17} />
           </button>
-        </div>
+        </div> */}
       </div>
     </article>
   );

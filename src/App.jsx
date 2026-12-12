@@ -100,9 +100,9 @@ export default function App() {
         <InfoBlocks />
       </main>
       <Footer />
-      <div className="toast-hint" aria-live="polite">
+      {/* <div className="toast-hint" aria-live="polite">
         <span className="toast-hint__dot" /> Демоверсія каталогу · дані тестові
-      </div>
+      </div> */}
     </>
   );
 }

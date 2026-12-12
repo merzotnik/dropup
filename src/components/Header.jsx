@@ -1,10 +1,11 @@
 import { Search, Heart, UserRound, ShoppingCart, ChevronDown, Menu } from 'lucide-react';
+import logo from '../assets/logo.PNG';
 
 export default function Header({ cartCount, search, onSearchChange }) {
   return (
     <>
       {/* Верхня сервісна смуга: місто, інформаційні посилання та контакти. */}
-      <div className="topbar">
+      {/* <div className="topbar">
         <div className="container topbar__inner">
           <div className="topbar__left">
             <span>📍 Одеса</span>
@@ -20,16 +21,13 @@ export default function Header({ cartCount, search, onSearchChange }) {
             <span className="lang">UA EN</span>
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* Основна шапка сайту. Пошук зараз фільтрує локальні демо-товари. */}
       <header className="header">
         <div className="container header__main">
           <a className="brand" href="#">
-            <span className="brand__mark">▶</span>
-            <span>
-              Drop<span>Up</span>
-            </span>
+            <img src={logo} className='brand__mark' alt="logo" />
           </a>
           <button className="catalog-button">
             <Menu size={17} /> Каталог товарів
