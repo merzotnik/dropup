@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import ProductCard from './ProductCard.jsx';
 
