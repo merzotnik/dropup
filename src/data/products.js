@@ -10,7 +10,7 @@ export const categories = [
   { name: 'Туризм і відпочинок', icon: '⛺', count: '610 товарів' },
 ]
 
-export const products = [
+const baseProducts = [
   { id: 1, name: 'Кухонний тістоміс Zeppline ZP-110 1500 Вт, 5 л, 6 швидкостей', category: 'Техніка для кухні', price: 1174, oldPrice: 1599, margin: 425, stock: 48, icon: '🍳', tone: 'peach', tag: 'Новинка' },
   { id: 2, name: 'Безпровідний вертикальний пилосос Zeppline ZP-2001, 120 Вт', category: 'Товари для дому', price: 1374, oldPrice: 1899, margin: 525, stock: 23, icon: '🧹', tone: 'blue', tag: 'Новинка' },
   { id: 3, name: 'Електрочайник скляний з підсвіткою 1.8 л, 2200 Вт', category: 'Техніка для кухні', price: 379, oldPrice: 549, margin: 170, stock: 112, icon: '🫖', tone: 'mint' },
@@ -30,3 +30,9 @@ export const products = [
   { id: 17, name: 'Органайзер для валізи, набір 7 шт., водонепроникний', category: 'Туризм і відпочинок', price: 168, oldPrice: 329, margin: 161, stock: 88, icon: '🧳', tone: 'blue', hit: true },
   { id: 18, name: 'Автомобільний пилосос бездротовий 120 Вт', category: 'Автотовари', price: 516, oldPrice: 849, margin: 333, stock: 33, icon: '🚗', tone: 'lavender', tag: '-12%', hit: true },
 ]
+
+export const products = baseProducts.map((p) => ({
+  ...p,
+  slug: p.slug ?? String(p.id),
+  sku: p.sku ?? `DP-${String(p.id).padStart(4, '0')}`,
+}))

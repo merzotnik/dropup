@@ -37,7 +37,7 @@ import InfoBlocks from './components/InfoBlocks.jsx';
 import Footer from './components/Footer.jsx';
 import { products, categories } from './data/products.js';
 
-export default function HomePage({ cartCount, onAddToCart }) {
+export default function HomePage({ cartCount, onAddToCart, onCartOpen }) {
   // Локальний стан демоверсії. Пізніше його можна замінити даними з backend API.
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('Усі');
@@ -63,7 +63,7 @@ export default function HomePage({ cartCount, onAddToCart }) {
 
   return (
     <>
-      <Header cartCount={cartCount} search={search} onSearchChange={setSearch} />
+      <Header cartCount={cartCount} search={search} onSearchChange={setSearch} onCartOpen={onCartOpen} />
       <main className="page-shell">
         <Hero />
         <Benefits />

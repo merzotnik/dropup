@@ -1547,3 +1547,43 @@ button {
     display: none;
   }
 }
+
+/* Catalog dropdown in the header */
+.catalog-menu {
+  position: relative;
+
+  &__list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 100;
+    display: none;
+    min-width: 270px;
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+    background: #fff;
+    border: 1px solid $line;
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba($navy, 0.25);
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: $text;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover { background: $bg; color: $blue; }
+    }
+  }
+
+  // padding-top bridge keeps the menu open while the cursor moves down to it
+  &:hover &__list,
+  &:focus-within &__list { display: block; }
+  &::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 8px; }
+}
+.catalog-button { cursor: pointer; text-decoration: none; }

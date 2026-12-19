@@ -13,7 +13,7 @@ import '../styles/ProductPage.scss';
  * image або images[], icon (емодзі, якщо немає фото), tone, description,
  * specifications[], category, sku, stock, preorder.
  */
-export default function ProductPage({ products = [], onAddToCart, cartCount = 0 }) {
+export default function ProductPage({ products = [], onAddToCart, cartCount = 0, onCartOpen }) {
   const { slug } = useParams();
 
   const product = useMemo(() => {
@@ -28,16 +28,12 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0 
     : [];
 
   const [activeImage, setActiveImage] = useState(0);
-  const [quantity, setQuantity] = useState(1);
-  const [activeTab, setActiveTab] = useState('description');
   const [isFavorite, setIsFavorite] = useState(false);
 
   // При переході на інший товар: нагору, і скидаємо локальний стан
   useEffect(() => {
     window.scrollTo(0, 0);
     setActiveImage(0);
-    setQuantity(1);
-    setActiveTab('description');
     setIsFavorite(false);
   }, [slug]);
 
@@ -52,7 +48,7 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0 
   }, [product, products]);
 
   // Шапка однакова для обох станів (товар знайдено / не знайдено)
-  const header = <Header cartCount={cartCount} search="" onSearchChange={() => {}} />;
+  const header = <Header cartCount={cartCount} search="" onSearchChange={() => {}} onCartOpen={onCartOpen} />;
 
   if (!product) {
     return (
@@ -73,10 +69,6 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0 
   }
 
   const price = Number(product.price ?? 0);
-  const suggestedPrice = Number(
-    product.suggestedPrice ?? product.retailPrice ?? product.oldPrice ?? 0,
-  );
-  const margin = suggestedPrice > price ? suggestedPrice - price : 0;
   const sku = product.sku ?? `DP-${String(product.id).padStart(4, '0')}`;
 
   const stockLabel =
@@ -88,7 +80,7 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0 
         }`);
 
   const handleAddToCart = () => {
-    onAddToCart?.(product, quantity);
+    onAddToCart?.(product, 1);
   };
 
   return (
@@ -150,10 +142,10 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0 
             </div>
 
             <aside className="product-buy-card">
-              <div className="product-stock">
+              {/* <div className="product-stock">
                 <span className="product-stock__dot" />
                 {stockLabel}
-              </div>
+              </div> */}
 
               <div className="product-sku">Артикул: {sku}</div>
 
@@ -161,37 +153,12 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0 
 
               <div className="product-price-panel">
                 <div>
-                  <span>Ціна для дропшипера</span>
+                  <span>Ціна для дропу</span>
                   <strong>{price.toLocaleString('uk-UA')} грн</strong>
                 </div>
-                {suggestedPrice > 0 && (
-                  <div>
-                    <span>Рекомендована ціна</span>
-                    <b>{suggestedPrice.toLocaleString('uk-UA')} грн</b>
-                  </div>
-                )}
               </div>
 
-              {margin > 0 && (
-                <div className="product-profit">
-                  <span>Ваш можливий прибуток</span>
-                  <strong>+{margin.toLocaleString('uk-UA')} грн</strong>
-                </div>
-              )}
-
               <div className="product-buy-actions">
-                <div className="product-quantity" aria-label="Кількість товару">
-                  <button
-                    type="button"
-                    onClick={() => setQuantity((value) => Math.max(1, value - 1))}
-                  >
-                    −
-                  </button>
-                  <span>{quantity}</span>
-                  <button type="button" onClick={() => setQuantity((value) => value + 1)}>
-                    +
-                  </button>
-                </div>
                 <button className="product-button" type="button" onClick={handleAddToCart}>
                   Додати до замовлення
                 </button>
@@ -220,53 +187,14 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0 
             </aside>
           </section>
 
-          {/* Опис і характеристики */}
+          {/* Опис */}
           <section className="product-information">
-            <div className="product-tabs" role="tablist">
-              <button
-                className={activeTab === 'description' ? 'is-active' : ''}
-                onClick={() => setActiveTab('description')}
-                type="button"
-                role="tab"
-              >
-                Опис
-              </button>
-              <button
-                className={activeTab === 'details' ? 'is-active' : ''}
-                onClick={() => setActiveTab('details')}
-                type="button"
-                role="tab"
-              >
-                Характеристики
-              </button>
-            </div>
-
             <div className="product-information__content">
-              {activeTab === 'description' ? (
-                <>
-                  <h2>Опис товару</h2>
-                  {product.description ? (
-                    <p>{product.description}</p>
-                  ) : (
-                    <p>Опис цього товару буде додано найближчим часом.</p>
-                  )}
-                </>
+              <h2>Опис товару</h2>
+              {product.description ? (
+                <p>{product.description}</p>
               ) : (
-                <>
-                  <h2>Характеристики</h2>
-                  {product.specifications?.length ? (
-                    <dl className="product-specifications">
-                      {product.specifications.map((spec, index) => (
-                        <div key={`${spec.label}-${index}`}>
-                          <dt>{spec.label}</dt>
-                          <dd>{spec.value}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  ) : (
-                    <p>Характеристики поки не додані.</p>
-                  )}
-                </>
+                <p>Опис цього товару буде додано найближчим часом.</p>
               )}
             </div>
 
@@ -318,14 +246,6 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0 
             </section>
           )}
 
-          {/* Статичний блок, форму відгуків можна підключити пізніше */}
-          <section className="product-comments">
-            <h2>Коментарі до товару</h2>
-            <div className="product-comments__box">
-              <strong>Залишити відповідь</strong>
-              <p>Авторизація буде потрібна, коли підключимо особисті кабінети.</p>
-            </div>
-          </section>
         </div>
       </main>
 

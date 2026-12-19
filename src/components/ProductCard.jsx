@@ -50,7 +50,7 @@ import { Link } from 'react-router-dom';
 import { Heart } from 'lucide-react';
 
 export default function ProductCard({ product, favorite, onToggleFavorite }) {
-  const productUrl = `/product/${product.slug}`;
+  const productUrl = `/product/${product.slug ?? product.id}`;
 
   return (
     <article className="product-card">

@@ -142,6 +142,7 @@
   padding: 16px;
   background: #f4f7fc;
   border-radius: 12px;
+  margin-bottom: 16px;
 
   div { display: grid; gap: 5px; }
   div + div { padding-left: 18px; border-left: 1px solid #dce4f0; }
@@ -232,6 +233,7 @@
 
 .product-tags {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 17px;
@@ -250,7 +252,7 @@
 
   &__content {
     grid-column: 1;
-    grid-row: 2;
+    grid-row: 1;
     min-height: 300px;
     padding: 30px;
     line-height: 1.75;
@@ -290,7 +292,7 @@
 
 .product-mini-card {
   grid-column: 2;
-  grid-row: 2;
+  grid-row: 1;
   display: flex;
   gap: 12px;
   padding: 14px;
