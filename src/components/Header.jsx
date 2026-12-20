@@ -1,7 +1,9 @@
-import { Search, Heart, UserRound, ShoppingCart, ChevronDown, Menu } from 'lucide-react';
+import { Search, Heart, UserRound, ShoppingCart, Menu } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { categories } from '../data/products';
 import logo from '../assets/logo.PNG';
 
-export default function Header({ cartCount, search, onSearchChange }) {
+export default function Header({ cartCount, search, onSearchChange, onCartOpen, favoritesCount = 0, onFavoritesOpen, onAccountOpen, user }) {
   return (
     <>
       {/* Верхня сервісна смуга: місто, інформаційні посилання та контакти. */}
@@ -26,16 +28,24 @@ export default function Header({ cartCount, search, onSearchChange }) {
       {/* Основна шапка сайту. Пошук зараз фільтрує локальні демо-товари. */}
       <header className="header">
         <div className="container header__main">
-          <a className="brand" href="#">
-            <img src={logo} className='brand__mark' alt="logo" />
-          </a>
-          <button className="catalog-button">
-            <Menu size={17} /> Каталог товарів
-          </button>
+          <Link className="brand" to="/" aria-label="DropUp — на головну">
+            <img src={logo} className="brand__mark" alt="DropUp" />
+          </Link>
+          <div className="catalog-menu">
+            <Link className="catalog-button" to="/catalog">
+              <Menu size={17} /> Каталог товарів
+            </Link>
+            <ul className="catalog-menu__list">
+              {categories.map((category) => (
+                <li key={category.name}>
+                  <Link to={`/catalog?category=${encodeURIComponent(category.name)}`}>
+                    <span>{category.icon}</span> {category.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div className="searchbar">
-            <button className="searchbar__category">
-              Усі категорії <ChevronDown size={13} />
-            </button>
             <input
               value={search}
               onChange={(event) => onSearchChange(event.target.value)}
@@ -47,18 +57,18 @@ export default function Header({ cartCount, search, onSearchChange }) {
             </button>
           </div>
           <div className="header__actions">
-            <button className="header-action">
+            <button className="header-action" type="button" onClick={onFavoritesOpen}>
               <span className="action-icon">
                 <Heart size={19} />
-                <i>0</i>
+                {favoritesCount > 0 && <i>{favoritesCount}</i>}
               </span>
               <small>Обране</small>
             </button>
-            <button className="header-action">
+            <button className="header-action" type="button" onClick={onAccountOpen}>
               <UserRound size={20} />
-              <small>Кабінет</small>
+              <small>{user ? user.name.split(' ')[0] : 'Кабінет'}</small>
             </button>
-            <button className="header-action">
+            <button className="header-action" type="button" onClick={onCartOpen}>
               <span className="action-icon">
                 <ShoppingCart size={19} />
                 {cartCount > 0 && <i>{cartCount}</i>}

@@ -1,5 +1,18 @@
+import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import ProductCard from './ProductCard.jsx';
+
+const INITIAL_COUNT = 12;
+const LOAD_STEP = 24;
+
+// Ukrainian plural form: 1 товар, 2 товари, 5 товарів
+const pluralize = (n) => {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return 'товар';
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'товари';
+  return 'товарів';
+};
 
 export default function ProductSection({
   title,
@@ -13,6 +26,15 @@ export default function ProductSection({
   search,
   onResetFilters,
 }) {
+  const [visibleCount, setVisibleCount] = useState(INITIAL_COUNT);
+
+  // Start from the first page again whenever the filters change
+  useEffect(() => {
+    setVisibleCount(INITIAL_COUNT);
+  }, [activeCategory, search]);
+
+  const visibleProducts = compact ? products : products.slice(0, visibleCount);
+  const remaining = products.length - visibleProducts.length;
   const sectionId = title.includes('Хіти') ? 'hits' : 'new';
   return (
     <section className="section product-section" id={sectionId}>
@@ -21,16 +43,6 @@ export default function ProductSection({
           <h2>{title}</h2>
           <p>{subtitle}</p>
         </div>
-        {!compact && (
-          <div className="product-tabs">
-            <button className="active">Усі</button>
-            <button>Кухня</button>
-            <button>Дім</button>
-            <button>Електроніка</button>
-            <button>Дитячі</button>
-            <button>Сезонні</button>
-          </div>
-        )}
         {compact && (
           <a href="#new">
             Дивитись всі хіти <ArrowRight size={14} />
@@ -46,7 +58,7 @@ export default function ProductSection({
       )}
       {products.length ? (
         <div className={`products-grid ${compact ? 'products-grid--six' : ''}`}>
-          {products.map((product) => (
+          {visibleProducts.map((product) => (
             <ProductCard
               key={product.id}
               product={product}
@@ -62,9 +74,14 @@ export default function ProductSection({
           <button onClick={onResetFilters}>Скинути фільтри</button>
         </div>
       )}
-      {!compact && (
-        <button className="show-more">
-          Показати ще 24 товари <ArrowDown size={15} />
+      {!compact && remaining > 0 && (
+        <button
+          className="show-more"
+          type="button"
+          onClick={() => setVisibleCount((count) => count + LOAD_STEP)}
+        >
+          Показати ще {Math.min(LOAD_STEP, remaining)} {pluralize(Math.min(LOAD_STEP, remaining))}{' '}
+          <ArrowDown size={15} />
         </button>
       )}
     </section>

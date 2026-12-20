@@ -1,10 +1,16 @@
+// Brand colors stay the same in both themes
 $navy: #0b1b3a;
 $blue: #1260ef;
 $cyan: #08c8e9;
-$text: #15213a;
-$muted: #78849a;
-$line: #e7edf5;
-$surface: #ffffff;
-$bg: #f3f6fb;
+
+// Themed colors: real values live in CSS custom properties (see global.scss, :root / [data-theme='dark'])
+$heading: var(--heading);
+$text: var(--text);
+$muted: var(--muted);
+$line: var(--line);
+$surface: var(--surface);
+$soft: var(--soft);
+$bg: var(--bg);
+
 $radius: 16px;
 $shadow: 0 8px 28px rgba(28, 57, 103, 0.07);
