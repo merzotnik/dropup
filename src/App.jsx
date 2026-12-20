@@ -4,12 +4,40 @@ import ProductPage from './pages/ProductPage';
 import CatalogPage from './pages/CatalogPage';
 import HomePage from './HomePage';
 import CartModal from './components/CartModal';
+import ThemeToggle from './components/ThemeToggle';
+import AuthModal from './components/AuthModal';
+import FavoritesModal from './components/FavoritesModal';
 import { products } from './data/products';
 
 export default function App() {
   const [cartItems, setCartItems] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [favoriteIds, setFavoriteIds] = useState([]);
+  const [isFavoritesOpen, setIsFavoritesOpen] = useState(false);
+  const [isAuthOpen, setIsAuthOpen] = useState(false);
+  // Demo session: only name and email are kept (no password), until a backend exists
+  const [user, setUser] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('dropup-user'));
+    } catch {
+      return null;
+    }
+  });
 
+  const handleAuthorize = (nextUser) => {
+    localStorage.setItem('dropup-user', JSON.stringify(nextUser));
+    setUser(nextUser);
+    setIsAuthOpen(false);
+  };
+  const handleLogout = () => {
+    localStorage.removeItem('dropup-user');
+    setUser(null);
+    setIsAuthOpen(false);
+  };
+
+  const toggleFavorite = (id) =>
+    setFavoriteIds((ids) => (ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id]));
+  const favoriteProducts = products.filter((product) => favoriteIds.includes(product.id));
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   // Add a product (or increase its quantity) and open the cart window
@@ -35,17 +63,29 @@ export default function App() {
   };
 
   const handleRemove = (id) => setCartItems((items) => items.filter((item) => item.product.id !== id));
-  const openCart = () => setIsCartOpen(true);
   const closeCart = () => setIsCartOpen(false);
+
+  // Props shared by every page that renders the header or favorite buttons
+  const shared = {
+    cartCount,
+    onCartOpen: () => setIsCartOpen(true),
+    favorites: favoriteIds,
+    onToggleFavorite: toggleFavorite,
+    onFavoritesOpen: () => setIsFavoritesOpen(true),
+    onAddToCart: handleAddToCart,
+    user,
+    onAccountOpen: () => setIsAuthOpen(true),
+  };
 
   return (
     <>
+    <ThemeToggle />
     <Routes>
-      <Route path="/" element={<HomePage cartCount={cartCount} onCartOpen={openCart} onAddToCart={handleAddToCart} />} />
-      <Route path="/catalog" element={<CatalogPage cartCount={cartCount} onCartOpen={openCart} />} />
+      <Route path="/" element={<HomePage {...shared} />} />
+      <Route path="/catalog" element={<CatalogPage {...shared} />} />
       <Route
         path="/product/:slug"
-        element={<ProductPage products={products} onAddToCart={handleAddToCart} cartCount={cartCount} onCartOpen={openCart} />}
+        element={<ProductPage products={products} {...shared} />}
       />
     </Routes>
     <CartModal
@@ -54,6 +94,20 @@ export default function App() {
       onClose={closeCart}
       onChangeQuantity={handleChangeQuantity}
       onRemove={handleRemove}
+    />
+    <AuthModal
+      isOpen={isAuthOpen}
+      user={user}
+      onClose={() => setIsAuthOpen(false)}
+      onAuthorize={handleAuthorize}
+      onLogout={handleLogout}
+    />
+    <FavoritesModal
+      isOpen={isFavoritesOpen}
+      items={favoriteProducts}
+      onClose={() => setIsFavoritesOpen(false)}
+      onRemove={toggleFavorite}
+      onAddToCart={handleAddToCart}
     />
     </>
   );

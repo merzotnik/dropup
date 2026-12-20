@@ -21,7 +21,7 @@
     align-items: start;
   }
 
-  &__content h1 { margin: 0 0 6px; color: $navy; font-size: 30px; }
+  &__content h1 { margin: 0 0 6px; color: $heading; font-size: 30px; }
   &__found { margin: 0 0 18px; color: $muted; }
 
   &__grid {
@@ -40,7 +40,7 @@
   border-radius: $radius;
   box-shadow: $shadow;
 
-  h2 { margin: 0 0 10px 10px; color: $navy; font-size: 22px; }
+  h2 { margin: 0 0 10px 10px; color: $heading; font-size: 22px; }
   ul { margin: 0; padding: 0; list-style: none; }
 
   a {

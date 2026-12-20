@@ -13,7 +13,14 @@ import '../styles/ProductPage.scss';
  * image або images[], icon (емодзі, якщо немає фото), tone, description,
  * specifications[], category, sku, stock, preorder.
  */
-export default function ProductPage({ products = [], onAddToCart, cartCount = 0, onCartOpen }) {
+export default function ProductPage({ products = [], onAddToCart, cartCount = 0,
+  onCartOpen,
+  favorites = [],
+  onToggleFavorite,
+  onFavoritesOpen,
+  user,
+  onAccountOpen,
+}) {
   const { slug } = useParams();
 
   const product = useMemo(() => {
@@ -28,13 +35,11 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0,
     : [];
 
   const [activeImage, setActiveImage] = useState(0);
-  const [isFavorite, setIsFavorite] = useState(false);
 
   // При переході на інший товар: нагору, і скидаємо локальний стан
   useEffect(() => {
     window.scrollTo(0, 0);
     setActiveImage(0);
-    setIsFavorite(false);
   }, [slug]);
 
   const relatedProducts = useMemo(() => {
@@ -48,7 +53,18 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0,
   }, [product, products]);
 
   // Шапка однакова для обох станів (товар знайдено / не знайдено)
-  const header = <Header cartCount={cartCount} search="" onSearchChange={() => {}} onCartOpen={onCartOpen} />;
+  const header = (
+    <Header
+      cartCount={cartCount}
+      search=""
+      onSearchChange={() => {}}
+      onCartOpen={onCartOpen}
+      favoritesCount={favorites.length}
+      onFavoritesOpen={onFavoritesOpen}
+      user={user}
+      onAccountOpen={onAccountOpen}
+    />
+  );
 
   if (!product) {
     return (
@@ -68,6 +84,7 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0,
     );
   }
 
+  const isFavorite = favorites.includes(product.id);
   const price = Number(product.price ?? 0);
   const sku = product.sku ?? `DP-${String(product.id).padStart(4, '0')}`;
 
@@ -165,7 +182,7 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0,
                 <button
                   className={`product-favorite ${isFavorite ? 'is-active' : ''}`}
                   type="button"
-                  onClick={() => setIsFavorite((value) => !value)}
+                  onClick={() => onToggleFavorite?.(product.id)}
                   aria-label="Додати в обране"
                 >
                   {isFavorite ? '♥' : '♡'}

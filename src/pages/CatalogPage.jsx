@@ -9,10 +9,9 @@ import '../styles/CatalogPage.scss';
 // Popular first: hits, then the highest margin
 const byPopularity = (a, b) => Number(!!b.hit) - Number(!!a.hit) || b.margin - a.margin;
 
-export default function CatalogPage({ cartCount, onCartOpen }) {
+export default function CatalogPage({ cartCount, onCartOpen, favorites, onToggleFavorite: toggleFavorite, onFavoritesOpen, user, onAccountOpen }) {
   const [searchParams] = useSearchParams();
   const [search, setSearch] = useState('');
-  const [favorites, setFavorites] = useState([]);
 
   const activeCategory = searchParams.get('category') ?? '';
   const isKnownCategory = categories.some((category) => category.name === activeCategory);
@@ -26,14 +25,14 @@ export default function CatalogPage({ cartCount, onCartOpen }) {
       .sort(byPopularity);
   }, [selected, search]);
 
-  const toggleFavorite = (id) =>
-    setFavorites((current) =>
-      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
-    );
-
   return (
     <>
-      <Header cartCount={cartCount} search={search} onSearchChange={setSearch} onCartOpen={onCartOpen} />
+      <Header cartCount={cartCount} search={search} onSearchChange={setSearch} onCartOpen={onCartOpen}
+        favoritesCount={favorites.length}
+        onFavoritesOpen={onFavoritesOpen}
+      user={user}
+      onAccountOpen={onAccountOpen}
+      />
       <main className="page-shell catalog-page">
         <nav className="catalog-page__crumbs" aria-label="Навігація">
           <Link to="/">Головна</Link>

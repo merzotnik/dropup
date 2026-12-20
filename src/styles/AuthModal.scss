@@ -1,0 +1,121 @@
+@use './variables' as *;
+
+.auth-modal {
+  align-items: center;
+  overflow-y: auto;
+
+  &__window {
+    position: relative;
+    width: min(100%, 420px);
+    margin-top: 40px;
+    padding: 64px 32px 32px;
+    text-align: center;
+    color: $text;
+    background:
+      radial-gradient(120% 55% at 50% 0%, rgba($blue, 0.28), transparent 70%),
+      $surface;
+    border: 1px solid $line;
+    border-radius: 24px;
+    box-shadow: 0 24px 70px rgba($navy, 0.45);
+  }
+
+  // Logo tile overlapping the top edge of the card
+  &__logo {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, $cyan, $blue);
+    box-shadow: 0 12px 32px rgba($blue, 0.5);
+    transform: translateX(-50%);
+
+    img { width: 62px; height: 62px; object-fit: contain; }
+  }
+
+  &__title, &__profile h2 { margin: 0 0 8px; color: $heading; font-size: 24px; }
+  &__subtitle, &__profile p { margin: 0 0 20px; color: $muted; font-size: 13px; line-height: 1.5; }
+
+  &__tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 18px;
+    padding: 4px;
+    background: $soft;
+    border-radius: 12px;
+
+    button {
+      padding: 9px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: $muted;
+      font-weight: 700;
+      cursor: pointer;
+
+      &.is-active { background: $surface; color: $blue; box-shadow: 0 2px 8px rgba($navy, 0.12); }
+    }
+  }
+
+  &__form { display: grid; gap: 12px; text-align: left; }
+  &__row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  &__form input[type='text'],
+  &__form input[type='email'],
+  &__form input[type='password'],
+  &__row input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid $line;
+    border-radius: 10px;
+    background: $soft;
+    color: $text;
+    outline: none;
+
+    &::placeholder { color: $muted; }
+    &:focus { border-color: $blue; box-shadow: 0 0 0 3px rgba($blue, 0.2); }
+  }
+
+  &__password {
+    position: relative;
+
+    input { padding-right: 44px; }
+    button { position: absolute; top: 0; right: 0; height: 100%; width: 42px; border: 0; background: transparent; color: $muted; cursor: pointer; &:hover { color: $blue; } }
+  }
+
+  &__agree {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    color: $muted;
+    font-size: 12px;
+    line-height: 1.5;
+
+    input { margin-top: 2px; accent-color: $blue; }
+  }
+
+  &__error { margin: 0; color: #e5484d; font-size: 12px; }
+
+  &__submit {
+    width: 100%;
+    padding: 13px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(90deg, $blue, $cyan);
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+
+    &:hover { filter: brightness(1.08); }
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-modal__window { padding: 64px 20px 24px; }
+  .auth-modal__row { grid-template-columns: 1fr; }
+}

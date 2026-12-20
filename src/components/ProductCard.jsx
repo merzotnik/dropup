@@ -48,9 +48,19 @@
 
 import { Link } from 'react-router-dom';
 import { Heart } from 'lucide-react';
+import '../styles/product-photo.scss';
 
 export default function ProductCard({ product, favorite, onToggleFavorite }) {
   const productUrl = `/product/${product.slug ?? product.id}`;
+
+  // "In stock · 12 pcs"; the count is omitted when it is unknown
+  const stockText =
+    product.stockLabel ??
+    (product.stock === 0
+      ? 'Немає в наявності'
+      : `${product.preorder ? 'Закінчується' : 'В наявності'}${
+          product.stock != null ? ` · ${product.stock} шт` : ''
+        }`);
 
   return (
     <article className="product-card">
@@ -71,21 +81,33 @@ export default function ProductCard({ product, favorite, onToggleFavorite }) {
         </button>
 
         <Link to={productUrl} className="product-card__link" aria-label={product.name}>
-          <span className="product-emoji">{product.icon}</span>
+          {/* Real photo if there is one, otherwise the category emoji */}
+          {product.image ? (
+            <img
+              className="product-card__photo"
+              src={product.image}
+              alt={product.name}
+              loading="lazy"
+            />
+          ) : (
+            <span className="product-emoji">{product.icon}</span>
+          )}
         </Link>
       </div>
 
       <div className="product-card__body">
         <div className={`stock ${product.preorder ? 'stock--preorder' : ''}`}>
           <i />
-          {product.preorder ? 'Закінчується' : 'В наявності'} · {product.stock} шт
+          {stockText}
         </div>
 
         <Link to={productUrl} className="product-card__title">
           <h3>{product.name}</h3>
         </Link>
 
-        <small className="sku">Арт. DP-{String(product.id).padStart(4, '0')}</small>
+        <small className="sku">
+          Арт. {product.sku ?? `DP-${String(product.id).padStart(4, '0')}`}
+        </small>
         <div className="product-prices">
           <div>
             <small>Дроп ціна</small>

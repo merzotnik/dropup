@@ -1,0 +1,16 @@
+// Product photo on the card (instead of the emoji placeholder).
+// Prom photos usually have a white background, so "multiply" blends them into the card gradient.
+.product-card__visual .product-card__link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.product-card__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}

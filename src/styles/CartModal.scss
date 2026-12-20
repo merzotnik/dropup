@@ -39,7 +39,7 @@
     &:hover { color: $blue; border-color: $blue; }
   }
 
-  &__title { margin: 0 0 18px; color: $navy; font-size: 28px; }
+  &__title { margin: 0 0 18px; color: $heading; font-size: 28px; }
   &__empty { margin: 24px 0 32px; color: $muted; }
 
   &__list {
@@ -84,5 +84,24 @@
 
     &:hover { filter: brightness(1.07); }
   }
-  &__total { color: $text; b { font-size: 20px; color: $navy; } }
+  &__total { color: $text; b { font-size: 20px; color: $heading; } }
+}
+
+.cart-modal__item--favorite {
+  grid-template-columns: 48px 1fr auto auto;
+
+  a { color: inherit; text-decoration: none; &:hover { color: $blue; } }
+}
+
+.cart-modal__add {
+  padding: 8px 14px;
+  border: 1px solid $blue;
+  border-radius: 999px;
+  background: $surface;
+  color: $blue;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover { background: $blue; color: #fff; }
 }

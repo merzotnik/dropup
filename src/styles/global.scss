@@ -1,5 +1,26 @@
 @use './variables' as *;
 
+:root {
+  color-scheme: light;
+  --heading: #0b1b3a;
+  --text: #15213a;
+  --muted: #78849a;
+  --line: #e7edf5;
+  --surface: #ffffff;
+  --soft: #eef3fb;
+  --bg: #f3f6fb;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --heading: #ffffff;
+  --text: #e4eaf7;
+  --muted: #93a0bd;
+  --line: #27324f;
+  --surface: #131b2f;
+  --soft: #1b2744;
+  --bg: #0b1120;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -113,16 +134,16 @@ button {
   flex: 1;
   min-width: 180px;
   height: 42px;
-  border: 1px solid #dfe6f0;
+  border: 1px solid $line;
   border-radius: 9px;
   overflow: hidden;
 }
 .searchbar__category {
   border: 0;
   border-right: 1px solid $line;
-  background: #fff;
+  background: $surface;
   padding: 0 12px;
-  color: #526078;
+  color: $muted;
   white-space: nowrap;
   display: flex;
   align-items: center;
@@ -187,7 +208,7 @@ button {
   border: 1px solid #dbe7ff;
   border-radius: 9px;
   padding: 7px 10px;
-  background: #f4f8ff;
+  background: $soft;
   color: $text;
   text-align: left;
 }
@@ -365,7 +386,7 @@ button {
   padding: 13px;
   border: 1px solid rgba(255, 255, 255, 0.8);
   border-radius: 15px;
-  color: $text;
+  color: #15213a;
   background: linear-gradient(145deg, #fff, #e8f5ff);
   box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
   transform: rotate(3deg);
@@ -431,7 +452,7 @@ button {
 .manager-card,
 .schedule-card,
 .promo-mini {
-  background: #fff;
+  background: $surface;
   border: 1px solid $line;
   border-radius: 15px;
   box-shadow: $shadow;
@@ -480,7 +501,7 @@ button {
   flex: 1;
   padding: 8px;
   border-radius: 7px;
-  background: #edf8ff;
+  background: $soft;
   color: #1676d8;
   text-align: center;
   font-size: 10px;
@@ -542,7 +563,7 @@ button {
   padding: 9px;
   border-radius: 8px;
   color: #a56b26;
-  background: #fff6e8;
+  background: $soft;
   font-size: 9px;
 }
 .countdown b {
@@ -589,7 +610,7 @@ button {
   padding: 13px 15px;
   border: 1px solid $line;
   border-radius: 14px;
-  background: #fff;
+  background: $surface;
 }
 .benefit__icon {
   display: grid;
@@ -598,7 +619,7 @@ button {
   height: 38px;
   border-radius: 11px;
   color: $blue;
-  background: #edf5ff;
+  background: $soft;
 }
 .benefit b {
   display: block;
@@ -652,7 +673,7 @@ button {
   padding: 12px 7px;
   border: 1px solid $line;
   border-radius: 13px;
-  background: #fff;
+  background: $surface;
   color: $text;
   transition: 0.18s ease;
 }
@@ -668,7 +689,7 @@ button {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: #edf7ff;
+  background: $soft;
   font-size: 27px;
 }
 .category-tile b {
@@ -686,7 +707,7 @@ button {
   gap: 3px;
   padding: 4px;
   border-radius: 9px;
-  background: #e9eef7;
+  background: $soft;
 }
 .product-tabs button {
   border: 0;
@@ -698,7 +719,7 @@ button {
 }
 .product-tabs button.active {
   color: $blue;
-  background: #fff;
+  background: $surface;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 .products-grid {
@@ -714,7 +735,7 @@ button {
   overflow: hidden;
   border: 1px solid $line;
   border-radius: 13px;
-  background: #fff;
+  background: $surface;
   box-shadow: 0 3px 12px rgba(28, 57, 103, 0.035);
   transition:
     transform 0.18s,
@@ -790,7 +811,7 @@ button {
   height: 27px;
   border: 1px solid rgba(210, 220, 234, 0.8);
   border-radius: 50%;
-  color: #78849a;
+  color: $muted;
   background: rgba(255, 255, 255, 0.9);
 }
 .favorite-button.is-favorite {
@@ -867,7 +888,7 @@ button {
   padding: 6px 6px;
   border-radius: 7px;
   color: #19885b;
-  background: #edfff5;
+  background: $soft;
 }
 .profit span {
   font-size: 8px;
@@ -893,10 +914,10 @@ button {
   gap: 8px;
   margin: 16px auto 0;
   padding: 9px 17px;
-  border: 1px solid #dce6f4;
+  border: 1px solid $line;
   border-radius: 8px;
   color: $blue;
-  background: #fff;
+  background: $surface;
   font-size: 10px;
   font-weight: 700;
 }
@@ -916,7 +937,7 @@ button {
 .empty-state {
   padding: 35px;
   border-radius: 12px;
-  background: #fff;
+  background: $surface;
   text-align: center;
   color: $muted;
 }
@@ -988,7 +1009,7 @@ button {
   padding: 17px;
   border: 1px solid $line;
   border-radius: 15px;
-  background: #fff;
+  background: $surface;
 }
 .telegram-block {
   color: #fff;
@@ -1023,7 +1044,7 @@ button {
   padding: 8px 10px;
   border-radius: 7px;
   color: #1260ef;
-  background: #fff;
+  background: $surface;
   font-size: 9px;
   font-weight: 700;
 }
@@ -1039,14 +1060,14 @@ button {
   justify-content: space-between;
   gap: 10px;
   padding: 7px 0;
-  border-bottom: 1px solid #f0f2f6;
+  border-bottom: 1px solid $line;
   font-size: 9px;
 }
 .hours-block > div:last-child {
   border: 0;
 }
 .hours-block b {
-  color: #526078;
+  color: $muted;
 }
 .review-block__rating {
   display: flex;
@@ -1071,7 +1092,7 @@ button {
 }
 .review-block p {
   margin: 0;
-  color: #66748b;
+  color: $muted;
   font-size: 9px;
   line-height: 1.5;
 }
@@ -1089,7 +1110,7 @@ button {
   margin-right: 5px;
   border-radius: 50%;
   color: $blue;
-  background: #eaf3ff;
+  background: $soft;
 }
 .footer {
   color: #d5def0;
@@ -1108,7 +1129,7 @@ button {
 }
 .footer__brand p {
   max-width: 230px;
-  color: #9eacc6;
+  color: $muted;
   font-size: 10px;
   line-height: 1.6;
 }
@@ -1145,7 +1166,7 @@ button {
 .footer__column a,
 .footer__contacts a,
 .footer__contacts p {
-  color: #9eacc6;
+  color: $muted;
   font-size: 9px;
   line-height: 1.5;
 }
@@ -1183,7 +1204,7 @@ button {
   align-items: center;
   gap: 7px;
   padding: 8px 11px;
-  border: 1px solid #dfe7f2;
+  border: 1px solid $line;
   border-radius: 20px;
   color: #68768c;
   background: rgba(255, 255, 255, 0.93);
@@ -1297,7 +1318,7 @@ button {
   }
   .mobile-menu {
     display: block;
-    color: $navy;
+    color: $heading;
   }
   .nav {
     display: none;
@@ -1562,7 +1583,7 @@ button {
     margin: 0;
     padding: 8px;
     list-style: none;
-    background: #fff;
+    background: $surface;
     border: 1px solid $line;
     border-radius: 12px;
     box-shadow: 0 16px 40px rgba($navy, 0.25);
@@ -1587,3 +1608,97 @@ button {
   &::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 8px; }
 }
 .catalog-button { cursor: pointer; text-decoration: none; }
+
+/* Hero carousel */
+.hero-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 19px;
+
+  &__track {
+    display: flex;
+    transition: transform 0.5s ease;
+  }
+  .hero { flex: 0 0 100%; min-width: 0; }
+
+  &__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background: rgba($navy, 0.45);
+    color: #fff;
+    cursor: pointer;
+    transform: translateY(-50%);
+
+    &:hover { background: $blue; }
+    &--prev { left: 12px; }
+    &--next { right: 12px; }
+  }
+
+  &__dots {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    z-index: 5;
+    display: flex;
+    gap: 8px;
+    transform: translateX(-50%);
+  }
+  &__dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: width 0.3s, background 0.3s;
+
+    &.is-active { width: 26px; background: $cyan; }
+  }
+}
+.hero--cyan {
+  background:
+    radial-gradient(circle at 84% 45%, #0abce7 0, transparent 34%),
+    linear-gradient(115deg, #0b2a4d 0%, #0a4f8a 58%, #08a9d6 100%);
+}
+.hero--navy {
+  background:
+    radial-gradient(circle at 84% 45%, #1260ef 0, transparent 30%),
+    linear-gradient(115deg, #071225 0%, #0b1b3a 60%, #123a85 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-carousel__track { transition: none; }
+}
+
+/* Theme toggle: stuck to the right edge, vertically centered, stays while scrolling */
+.theme-toggle {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid $line;
+  border-right: 0;
+  border-radius: 14px 0 0 14px;
+  background: $surface;
+  color: $blue;
+  box-shadow: -4px 4px 18px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: width 0.2s, background 0.2s, color 0.2s;
+
+  &:hover { width: 52px; background: $blue; color: #fff; }
+  &:focus-visible { outline: 2px solid $cyan; outline-offset: 2px; }
+}

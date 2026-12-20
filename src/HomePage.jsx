@@ -37,11 +37,19 @@ import InfoBlocks from './components/InfoBlocks.jsx';
 import Footer from './components/Footer.jsx';
 import { products, categories } from './data/products.js';
 
-export default function HomePage({ cartCount, onAddToCart, onCartOpen }) {
+export default function HomePage({
+  cartCount,
+  onAddToCart,
+  onCartOpen,
+  favorites,
+  onToggleFavorite: toggleFavorite,
+  onFavoritesOpen,
+  user,
+  onAccountOpen,
+}) {
   // Локальний стан демоверсії. Пізніше його можна замінити даними з backend API.
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('Усі');
-  const [favorites, setFavorites] = useState([]);
 
   // Пошук і фільтрація поки працюють у браузері на тестовому масиві товарів.
   const filteredProducts = useMemo(() => {
@@ -55,15 +63,14 @@ export default function HomePage({ cartCount, onAddToCart, onCartOpen }) {
     });
   }, [search, activeCategory]);
 
-  const toggleFavorite = (id) => {
-    setFavorites((current) =>
-      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
-    );
-  };
-
   return (
     <>
-      <Header cartCount={cartCount} search={search} onSearchChange={setSearch} onCartOpen={onCartOpen} />
+      <Header cartCount={cartCount} search={search} onSearchChange={setSearch} onCartOpen={onCartOpen}
+        favoritesCount={favorites.length}
+        onFavoritesOpen={onFavoritesOpen}
+      user={user}
+      onAccountOpen={onAccountOpen}
+      />
       <main className="page-shell">
         <Hero />
         <Benefits />
@@ -75,7 +82,7 @@ export default function HomePage({ cartCount, onAddToCart, onCartOpen }) {
         <ProductSection
           title="Нові надходження"
           subtitle="Поповнюємо склад — нові можливості для продажів"
-          products={filteredProducts.slice(0, 12)}
+          products={filteredProducts}
           favorites={favorites}
           onToggleFavorite={toggleFavorite}
           onAddToCart={onAddToCart}
