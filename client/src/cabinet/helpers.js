@@ -50,3 +50,16 @@ export function chartPoints(values, width, height) {
 export const money = (value) => `${value.toLocaleString('uk-UA')} ₴`;
 
 export const formatDate = (iso) => iso.split('-').reverse().join('.');
+
+export function financeSummary(transactions, orders) {
+  const sum = (list, field) => list.reduce((total, item) => total + item[field], 0);
+  const byType = (type) => sum(transactions.filter((item) => item.type === type), 'amount');
+  const paid = byType('payout');
+  const writtenOff = byType('writeoff');
+  return {
+    balance: byType('earning') + byType('topup') - byType('payment') - paid - writtenOff,
+    paid,
+    writtenOff,
+    inTransit: sum(orders.filter((order) => IN_WORK.includes(order.status)), 'profit'),
+  };
+}

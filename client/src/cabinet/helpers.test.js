@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { paginate, orderStats, chartPoints } from './helpers.js';
+import { paginate, orderStats, chartPoints, financeSummary } from './helpers.js';
 
 test('paginate keeps the page inside the range', () => {
   assert.deepEqual(paginate([1, 2, 3], 9, 2), { items: [3], page: 2, pages: 2, from: 3, to: 3, total: 3 });
@@ -27,4 +27,13 @@ test('a chart of zeros is a flat line at the bottom', () => {
   assert.equal(chartPoints([0, 0, 0], 100, 50), '0,50 50,50 100,50');
   assert.equal(chartPoints([0, 2], 100, 50), '0,50 100,0');
   assert.equal(chartPoints([], 100, 50), '');
+});
+
+test('finance summary: balance is earnings minus payouts and write-offs', () => {
+  const summary = financeSummary(
+    [{ type: 'earning', amount: 100 }, { type: 'payout', amount: 30 }, { type: 'writeoff', amount: 10 }],
+    [{ status: 'sent', profit: 7 }, { status: 'done', profit: 100 }],
+  );
+
+  assert.deepEqual(summary, { balance: 60, paid: 30, writtenOff: 10, inTransit: 7 });
 });

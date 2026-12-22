@@ -81,8 +81,9 @@ export default function PageTransition({ children }) {
 
   useScrollReveal(pathname);
 
+  // Cabinet tabs share one key, so the sidebar is not rebuilt on every click
   return (
-    <div className="page-transition" key={pathname}>
+    <div className="page-transition" key={pathname.startsWith('/cabinet') ? '/cabinet' : pathname}>
       {children}
     </div>
   );

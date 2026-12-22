@@ -1,98 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight, CheckCircle2 } from 'lucide-react';
+import { banners as slides } from '../data/banners';
 
 const AUTOPLAY_MS = 6000;
-
-const slides = [
-  {
-    id: 'start',
-    tone: 'blue',
-    eyebrow: 'Прямий постачальник · Одеса',
-    title: (
-      <>
-        Дропшипінг, що <em>піднімає ваші</em> продажі вгору
-      </>
-    ),
-    text: 'Тисячі товарів у наявності на власному складі, відправка в день замовлення та готові підвантаження для вашого магазину чи Prom.',
-    primary: { label: 'Стати дропшипером', href: '#how' },
-    secondary: { label: 'Переглянути каталог', to: '/catalog' },
-    stats: [
-      { value: '12 000+', label: 'товарів у наявності' },
-      { value: '3 500+', label: 'активних партнерів' },
-      { value: '98%', label: 'відправок у той же день' },
-    ],
-    art: {
-      top: '📦 ТТН створено',
-      emoji: '🍟',
-      name: 'Аерофритюрниця 6 л, 1800 Вт',
-      price: '2 055 грн',
-      note: 'Нова Пошта · сьогодні',
-    },
-    profit: '+744 грн',
-  },
-  {
-    id: 'new',
-    tone: 'cyan',
-    eyebrow: 'Нові надходження',
-    title: (
-      <>
-        Свіжі товари <em>щотижня</em> на складі
-      </>
-    ),
-    text: 'Поповнюємо асортимент новинками — продавайте першими, поки конкуренти ще не помітили тренд.',
-    primary: { label: 'Дивитись новинки', to: '/catalog' },
-    art: {
-      top: '🆕 Новинка',
-      emoji: '🧹',
-      name: 'Безпровідний пилосос ZP-2001',
-      price: '1 374 грн',
-      note: 'В наявності · 23 шт',
-    },
-    profit: '+525 грн',
-  },
-  {
-    id: 'hits',
-    tone: 'navy',
-    eyebrow: 'Хіти продажів',
-    title: (
-      <>
-        Товари, які <em>купують</em> найчастіше
-      </>
-    ),
-    text: 'Добірка бестселерів від наших партнерів: перевірений попит і стабільна маржа.',
-    primary: { label: 'До хітів продажів', href: '#hits' },
-    secondary: { label: 'Усі категорії', to: '/catalog' },
-    art: {
-      top: '🔥 Хіт',
-      emoji: '🔋',
-      name: 'Повербанк 30000 mAh, 22.5W',
-      price: '1 366 грн',
-      note: 'Нова Пошта · сьогодні',
-    },
-    profit: '+433 грн',
-  },
-  {
-    id: 'sale',
-    tone: 'cyan',
-    eyebrow: 'Вигідні пропозиції',
-    title: (
-      <>
-        Знижені ціни — <em>більше</em> заробітку
-      </>
-    ),
-    text: 'Акційні позиції з вищою маржею для вашого магазину. Кількість обмежена.',
-    primary: { label: 'Перейти до акцій', to: '/catalog' },
-    art: {
-      top: '🏷️ -15%',
-      emoji: '🔦',
-      name: 'LED-ліхтар на сонячній батареї',
-      price: '236 грн',
-      note: 'Кількість обмежена',
-    },
-    profit: '+163 грн',
-  },
-];
 
 function SlideLink({ item, className }) {
   const content = (
@@ -156,7 +67,9 @@ export default function Hero() {
                 <div className="eyebrow">
                   <span /> {slide.eyebrow}
                 </div>
-                <h1>{slide.title}</h1>
+                <h1>
+                  {slide.title.before} <em>{slide.title.accent}</em> {slide.title.after}
+                </h1>
                 <p>{slide.text}</p>
                 <div className="hero__buttons">
                   <SlideLink item={slide.primary} className="btn btn--cyan" />

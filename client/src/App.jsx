@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Routes, Route, useNavigate } from 'react-router-dom';
 import ProductPage from './pages/ProductPage';
 import CatalogPage from './pages/CatalogPage';
 import HomePage from './HomePage';
+import CabinetPage from './cabinet/CabinetPage';
 import CartModal from './components/CartModal';
 import PageTransition from './components/PageTransition';
 import './styles/animations.scss';
@@ -20,6 +21,8 @@ export default function App() {
   const [isFavoritesOpen, setIsFavoritesOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [user, setUser] = useState(null);
+  const [authChecked, setAuthChecked] = useState(false);
+  const navigate = useNavigate();
 
   // The session cookie is httpOnly, so only the server knows who is signed in
   useEffect(() => {
@@ -27,7 +30,8 @@ export default function App() {
     localStorage.removeItem('dropup-user');
     getCurrentUser()
       .then((current) => setUser((existing) => existing ?? current))
-      .catch((err) => console.error(err));
+      .catch((err) => console.error(err))
+      .finally(() => setAuthChecked(true));
   }, []);
 
   const handleAuthorize = (nextUser) => {
@@ -79,7 +83,8 @@ export default function App() {
     onFavoritesOpen: () => setIsFavoritesOpen(true),
     onAddToCart: handleAddToCart,
     user,
-    onAccountOpen: () => setIsAuthOpen(true),
+    // A signed-in user goes straight to the cabinet
+    onAccountOpen: () => (user ? navigate('/cabinet') : setIsAuthOpen(true)),
   };
 
   return (
@@ -90,6 +95,17 @@ export default function App() {
           <Route path="/" element={<HomePage {...shared} />} />
           <Route path="/catalog" element={<CatalogPage {...shared} />} />
           <Route path="/product/:slug" element={<ProductPage products={products} {...shared} />} />
+          <Route
+            path="/cabinet/*"
+            element={
+              <CabinetPage
+                {...shared}
+                authChecked={authChecked}
+                cartTotal={cartItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0)}
+                onAccountOpen={() => setIsAuthOpen(true)}
+              />
+            }
+          />
         </Routes>
       </PageTransition>
       <CartModal

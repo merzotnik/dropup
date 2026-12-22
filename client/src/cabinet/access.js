@@ -34,3 +34,6 @@ function permissionsOf(user) {
 export const can = (user, key) => permissionsOf(user).includes(key);
 
 export const sectionsFor = (user) => SECTIONS.filter((section) => can(user, section.key));
+
+// Staff see all orders and may change their status
+export const canManageOrders = (user) => ['manager', 'admin'].includes(user?.role);
