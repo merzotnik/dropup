@@ -10,7 +10,7 @@ const typeLabel = (type) => FINANCE_TABS.find((tab) => tab.key === type).label;
 
 export default function Finance() {
   const { transactions, orders } = useCabinet();
-  const [tab, setTab] = useState('payment');
+  const [tab, setTab] = useState('history');
   const [search, setSearch] = useState('');
   const summary = financeSummary(transactions, orders);
 

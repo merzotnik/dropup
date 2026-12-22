@@ -199,6 +199,7 @@ $sidebar-width: 240px;
   background: $blue;
   color: #fff;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
 
   &--ghost { border-color: $line; background: transparent; color: $text; }
@@ -332,7 +333,7 @@ $sidebar-width: 240px;
 
 .cab-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(132px, 100%), 1fr));
   gap: 12px;
 
   &__item { display: grid; grid-template-rows: 1fr auto; gap: 8px; min-width: 0; }
