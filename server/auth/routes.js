@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { rateLimit } from 'express-rate-limit';
 import { hashPassword, verifyPassword } from './password.js';
 import {
   SESSION_COOKIE,
@@ -49,15 +50,34 @@ async function startSession(pool, res, userId) {
 // Checked when the email is unknown, so response time does not reveal accounts
 const dummyHash = hashPassword('unused-dummy-password');
 
-export function createAuthRouter({ pool }) {
+const createLimiter = (options) =>
+  rateLimit({
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+    message: { error: 'Забагато спроб. Спробуйте пізніше' },
+    ...options,
+  });
+
+export function createAuthRouter({ pool, limits = {} }) {
+  const { loginPerIp = 30, loginPerEmail = 10, registerPerIp = 10 } = limits;
   const router = Router();
+
+  // Only failed logins count, so normal use never reaches the limit
+  const loginWindow = { windowMs: 15 * 60 * 1000, skipSuccessfulRequests: true };
+  const loginIpLimiter = createLimiter({ ...loginWindow, limit: loginPerIp });
+  const loginEmailLimiter = createLimiter({
+    ...loginWindow,
+    limit: loginPerEmail,
+    keyGenerator: (req) => `email:${normalizeEmail(req.body?.email)}`,
+  });
+  const registerLimiter = createLimiter({ windowMs: 60 * 60 * 1000, limit: registerPerIp });
 
   router.use((req, res, next) => {
     res.set('Cache-Control', 'no-store');
     next();
   });
 
-  router.post('/register', async (req, res) => {
+  router.post('/register', registerLimiter, async (req, res) => {
     const data = readRegistration(req.body);
     if (!data) return res.status(400).json({ error: 'Перевірте заповнення полів' });
 
@@ -81,7 +101,7 @@ export function createAuthRouter({ pool }) {
     res.status(201).json({ user: toUser(row) });
   });
 
-  router.post('/login', async (req, res) => {
+  router.post('/login', loginIpLimiter, loginEmailLimiter, async (req, res) => {
     const email = normalizeEmail(req.body?.email);
     const password = req.body?.password;
     if (!email || typeof password !== 'string' || !password || password.length > PASSWORD_MAX) {

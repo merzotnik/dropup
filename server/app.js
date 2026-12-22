@@ -2,8 +2,11 @@ import express from 'express';
 import { createAuthRouter } from './auth/routes.js';
 
 // Builds the app around a database pool, so tests can pass their own
-export function createApp({ pool }) {
+export function createApp({ pool, limits }) {
   const app = express();
+
+  // Behind a hosting proxy the client address comes from X-Forwarded-For
+  if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY));
 
   app.use(express.json());
 
@@ -30,7 +33,7 @@ export function createApp({ pool }) {
     res.json(rows);
   });
 
-  app.use('/api/auth', createAuthRouter({ pool }));
+  app.use('/api/auth', createAuthRouter({ pool, limits }));
 
   // Express 5 passes errors from async routes here
   app.use((err, req, res, next) => {
