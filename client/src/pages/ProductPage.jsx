@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import { useCatalog } from '../data/CatalogContext';
 import '../styles/ProductPage.scss';
 
 /**
@@ -22,6 +23,7 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0,
   onAccountOpen,
 }) {
   const { slug } = useParams();
+  const { loading, error } = useCatalog();
 
   const product = useMemo(() => {
     return products.find((item) => String(item.slug ?? item.id) === String(slug));
@@ -65,6 +67,20 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0,
       onAccountOpen={onAccountOpen}
     />
   );
+
+  if (!product && (loading || error)) {
+    return (
+      <>
+        {header}
+        <main className="product-page">
+          <div className="product-page__not-found">
+            <h1>{loading ? 'Завантаження…' : 'Не вдалося завантажити товар'}</h1>
+          </div>
+        </main>
+        <Footer />
+      </>
+    );
+  }
 
   if (!product) {
     return (

@@ -35,7 +35,7 @@ import ProductSection from './components/ProductSection.jsx';
 import GettingStarted from './components/GettingStarted.jsx';
 import InfoBlocks from './components/InfoBlocks.jsx';
 import Footer from './components/Footer.jsx';
-import { products, categories } from './data/products.js';
+import { useCatalog } from './data/CatalogContext.jsx';
 
 export default function HomePage({
   cartCount,
@@ -47,6 +47,7 @@ export default function HomePage({
   user,
   onAccountOpen,
 }) {
+  const { products, categories } = useCatalog();
   // Локальний стан демоверсії. Пізніше його можна замінити даними з backend API.
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('Усі');
@@ -61,7 +62,7 @@ export default function HomePage({
       const matchesCategory = activeCategory === 'Усі' || product.category === activeCategory;
       return matchesSearch && matchesCategory;
     });
-  }, [search, activeCategory]);
+  }, [products, search, activeCategory]);
 
   return (
     <>

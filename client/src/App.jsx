@@ -9,9 +9,10 @@ import './styles/animations.scss';
 import ThemeToggle from './components/ThemeToggle';
 import AuthModal from './components/AuthModal';
 import FavoritesModal from './components/FavoritesModal';
-import { products } from './data/products';
+import { useCatalog } from './data/CatalogContext';
 
 export default function App() {
+  const { products } = useCatalog();
   const [cartItems, setCartItems] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [favoriteIds, setFavoriteIds] = useState([]);

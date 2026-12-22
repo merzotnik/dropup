@@ -1,6 +1,6 @@
 import { Search, Heart, UserRound, ShoppingCart, Menu } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { categories } from '../data/products';
+import { useCatalog } from '../data/CatalogContext';
 import logo from '../assets/logo.PNG';
 
 export default function Header({
@@ -13,6 +13,8 @@ export default function Header({
   onAccountOpen,
   user,
 }) {
+  const { categories } = useCatalog();
+
   return (
     <>
       {/* Верхня сервісна смуга: місто, інформаційні посилання та контакти. */}

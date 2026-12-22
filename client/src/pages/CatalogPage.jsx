@@ -3,13 +3,14 @@ import { Link, useSearchParams } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import ProductCard from '../components/ProductCard';
-import { products, categories } from '../data/products';
+import { useCatalog } from '../data/CatalogContext';
 import '../styles/CatalogPage.scss';
 
 // Popular first: hits, then the highest margin
 const byPopularity = (a, b) => Number(!!b.hit) - Number(!!a.hit) || b.margin - a.margin;
 
 export default function CatalogPage({ cartCount, onCartOpen, favorites, onToggleFavorite: toggleFavorite, onFavoritesOpen, user, onAccountOpen }) {
+  const { products, categories, loading, error } = useCatalog();
   const [searchParams] = useSearchParams();
   const [search, setSearch] = useState('');
 
@@ -23,7 +24,7 @@ export default function CatalogPage({ cartCount, onCartOpen, favorites, onToggle
       .filter((product) => !selected || product.category === selected)
       .filter((product) => !query || `${product.name} ${product.category}`.toLowerCase().includes(query))
       .sort(byPopularity);
-  }, [selected, search]);
+  }, [products, selected, search]);
 
   return (
     <>
@@ -77,7 +78,11 @@ export default function CatalogPage({ cartCount, onCartOpen, favorites, onToggle
             <p className="catalog-page__found">
               {selected ? 'Знайдено' : 'Зі всіх категорій · знайдено'} {visibleProducts.length}
             </p>
-            {visibleProducts.length ? (
+            {loading ? (
+              <div className="empty-state">Завантаження…</div>
+            ) : error ? (
+              <div className="empty-state">Не вдалося завантажити товари.</div>
+            ) : visibleProducts.length ? (
               <div className="catalog-page__grid">
                 {visibleProducts.map((product) => (
                   <ProductCard
