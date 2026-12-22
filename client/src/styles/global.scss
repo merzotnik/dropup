@@ -1316,6 +1316,10 @@ button {
   .header-action {
     display: none;
   }
+  // Signing in must stay reachable on phones
+  .header-action--account {
+    display: grid;
+  }
   .mobile-menu {
     display: block;
     color: $heading;

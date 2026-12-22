@@ -75,7 +75,11 @@ export default function Header({
               </span>
               <small>Обране</small>
             </button>
-            <button className="header-action" type="button" onClick={onAccountOpen}>
+            <button
+              className="header-action header-action--account"
+              type="button"
+              onClick={onAccountOpen}
+            >
               <UserRound size={20} />
               <small>{user ? user.name.split(' ')[0] : 'Кабінет'}</small>
             </button>
