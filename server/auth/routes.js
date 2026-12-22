@@ -1,8 +1,9 @@
 import { Router } from 'express';
-import { hashPassword } from './password.js';
+import { hashPassword, verifyPassword } from './password.js';
 import {
   SESSION_COOKIE,
   createSession,
+  deleteSession,
   findSessionUser,
   readSessionToken,
   toUser,
@@ -45,6 +46,9 @@ async function startSession(pool, res, userId) {
   res.cookie(SESSION_COOKIE, token, { ...cookieOptions(), expires: expiresAt });
 }
 
+// Checked when the email is unknown, so response time does not reveal accounts
+const dummyHash = hashPassword('unused-dummy-password');
+
 export function createAuthRouter({ pool }) {
   const router = Router();
 
@@ -75,6 +79,37 @@ export function createAuthRouter({ pool }) {
 
     await startSession(pool, res, row.id);
     res.status(201).json({ user: toUser(row) });
+  });
+
+  router.post('/login', async (req, res) => {
+    const email = normalizeEmail(req.body?.email);
+    const password = req.body?.password;
+    if (!email || typeof password !== 'string' || !password || password.length > PASSWORD_MAX) {
+      return res.status(400).json({ error: 'Перевірте заповнення полів' });
+    }
+
+    const {
+      rows: [row],
+    } = await pool.query(
+      `SELECT id, first_name, last_name, email, role, password_hash
+       FROM users WHERE lower(email) = $1`,
+      [email],
+    );
+    const matches = await verifyPassword(password, row?.password_hash ?? (await dummyHash));
+    if (!row || !matches) return res.status(401).json({ error: 'Невірна пошта або пароль' });
+
+    // A new token on every login: the old one of this browser stops working
+    const previous = readSessionToken(req);
+    if (previous) await deleteSession(pool, previous);
+    await startSession(pool, res, row.id);
+    res.json({ user: toUser(row) });
+  });
+
+  router.post('/logout', async (req, res) => {
+    const token = readSessionToken(req);
+    if (token) await deleteSession(pool, token);
+    res.clearCookie(SESSION_COOKIE, cookieOptions());
+    res.status(204).end();
   });
 
   router.get('/me', async (req, res) => {
