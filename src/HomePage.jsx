@@ -65,11 +65,15 @@ export default function HomePage({
 
   return (
     <>
-      <Header cartCount={cartCount} search={search} onSearchChange={setSearch} onCartOpen={onCartOpen}
+      <Header
+        cartCount={cartCount}
+        search={search}
+        onSearchChange={setSearch}
+        onCartOpen={onCartOpen}
         favoritesCount={favorites.length}
         onFavoritesOpen={onFavoritesOpen}
-      user={user}
-      onAccountOpen={onAccountOpen}
+        user={user}
+        onAccountOpen={onAccountOpen}
       />
       <main className="page-shell">
         <Hero />

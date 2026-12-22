@@ -53,7 +53,9 @@ export default function AuthModal({ isOpen, user, onClose, onAuthorize, onLogout
 
     // Demo only: there is no backend yet, so nothing is verified and the password is never stored
     onAuthorize({
-      name: isRegister ? `${form.firstName.trim()} ${form.lastName.trim()}` : form.email.split('@')[0],
+      name: isRegister
+        ? `${form.firstName.trim()} ${form.lastName.trim()}`
+        : form.email.split('@')[0],
       email: form.email.trim(),
     });
   };
@@ -117,11 +119,30 @@ export default function AuthModal({ isOpen, user, onClose, onAuthorize, onLogout
             <form className="auth-modal__form" onSubmit={handleSubmit} noValidate>
               {isRegister && (
                 <div className="auth-modal__row">
-                  <input placeholder="Ім'я" aria-label="Ім'я" value={form.firstName} onChange={update('firstName')} autoComplete="given-name" />
-                  <input placeholder="Прізвище" aria-label="Прізвище" value={form.lastName} onChange={update('lastName')} autoComplete="family-name" />
+                  <input
+                    placeholder="Ім'я"
+                    aria-label="Ім'я"
+                    value={form.firstName}
+                    onChange={update('firstName')}
+                    autoComplete="given-name"
+                  />
+                  <input
+                    placeholder="Прізвище"
+                    aria-label="Прізвище"
+                    value={form.lastName}
+                    onChange={update('lastName')}
+                    autoComplete="family-name"
+                  />
                 </div>
               )}
-              <input type="email" placeholder="Електронна пошта" aria-label="Електронна пошта" value={form.email} onChange={update('email')} autoComplete="email" />
+              <input
+                type="email"
+                placeholder="Електронна пошта"
+                aria-label="Електронна пошта"
+                value={form.email}
+                onChange={update('email')}
+                autoComplete="email"
+              />
               <div className="auth-modal__password">
                 <input
                   type={showPassword ? 'text' : 'password'}
@@ -131,7 +152,11 @@ export default function AuthModal({ isOpen, user, onClose, onAuthorize, onLogout
                   onChange={update('password')}
                   autoComplete={isRegister ? 'new-password' : 'current-password'}
                 />
-                <button type="button" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? 'Сховати пароль' : 'Показати пароль'}>
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((value) => !value)}
+                  aria-label={showPassword ? 'Сховати пароль' : 'Показати пароль'}
+                >
                   {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
                 </button>
               </div>
@@ -139,7 +164,9 @@ export default function AuthModal({ isOpen, user, onClose, onAuthorize, onLogout
               {isRegister && (
                 <label className="auth-modal__agree">
                   <input type="checkbox" checked={form.agree} onChange={update('agree')} />
-                  <span>Я погоджуюсь з умовами користування та політикою конфіденційності DropUp</span>
+                  <span>
+                    Я погоджуюсь з умовами користування та політикою конфіденційності DropUp
+                  </span>
                 </label>
               )}
 

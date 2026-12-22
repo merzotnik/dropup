@@ -22,7 +22,13 @@ const slides = [
       { value: '3 500+', label: 'активних партнерів' },
       { value: '98%', label: 'відправок у той же день' },
     ],
-    art: { top: '📦 ТТН створено', emoji: '🍟', name: 'Аерофритюрниця 6 л, 1800 Вт', price: '2 055 грн', note: 'Нова Пошта · сьогодні' },
+    art: {
+      top: '📦 ТТН створено',
+      emoji: '🍟',
+      name: 'Аерофритюрниця 6 л, 1800 Вт',
+      price: '2 055 грн',
+      note: 'Нова Пошта · сьогодні',
+    },
     profit: '+744 грн',
   },
   {
@@ -36,7 +42,13 @@ const slides = [
     ),
     text: 'Поповнюємо асортимент новинками — продавайте першими, поки конкуренти ще не помітили тренд.',
     primary: { label: 'Дивитись новинки', to: '/catalog' },
-    art: { top: '🆕 Новинка', emoji: '🧹', name: 'Безпровідний пилосос ZP-2001', price: '1 374 грн', note: 'В наявності · 23 шт' },
+    art: {
+      top: '🆕 Новинка',
+      emoji: '🧹',
+      name: 'Безпровідний пилосос ZP-2001',
+      price: '1 374 грн',
+      note: 'В наявності · 23 шт',
+    },
     profit: '+525 грн',
   },
   {
@@ -51,7 +63,13 @@ const slides = [
     text: 'Добірка бестселерів від наших партнерів: перевірений попит і стабільна маржа.',
     primary: { label: 'До хітів продажів', href: '#hits' },
     secondary: { label: 'Усі категорії', to: '/catalog' },
-    art: { top: '🔥 Хіт', emoji: '🔋', name: 'Повербанк 30000 mAh, 22.5W', price: '1 366 грн', note: 'Нова Пошта · сьогодні' },
+    art: {
+      top: '🔥 Хіт',
+      emoji: '🔋',
+      name: 'Повербанк 30000 mAh, 22.5W',
+      price: '1 366 грн',
+      note: 'Нова Пошта · сьогодні',
+    },
     profit: '+433 грн',
   },
   {
@@ -65,7 +83,13 @@ const slides = [
     ),
     text: 'Акційні позиції з вищою маржею для вашого магазину. Кількість обмежена.',
     primary: { label: 'Перейти до акцій', to: '/catalog' },
-    art: { top: '🏷️ -15%', emoji: '🔦', name: 'LED-ліхтар на сонячній батареї', price: '236 грн', note: 'Кількість обмежена' },
+    art: {
+      top: '🏷️ -15%',
+      emoji: '🔦',
+      name: 'LED-ліхтар на сонячній батареї',
+      price: '236 грн',
+      note: 'Кількість обмежена',
+    },
     profit: '+163 грн',
   },
 ];
@@ -96,7 +120,10 @@ export default function Hero() {
   // Autoplay: advance every few seconds unless the user hovers or focuses the carousel
   useEffect(() => {
     if (paused) return undefined;
-    const timer = setInterval(() => setActive((current) => (current + 1) % slides.length), AUTOPLAY_MS);
+    const timer = setInterval(
+      () => setActive((current) => (current + 1) % slides.length),
+      AUTOPLAY_MS,
+    );
     return () => clearInterval(timer);
   }, [paused, active]);
 
@@ -111,7 +138,10 @@ export default function Hero() {
       onBlur={() => setPaused(false)}
     >
       <div className="hero-carousel">
-        <div className="hero-carousel__track" style={{ transform: `translateX(-${active * 100}%)` }}>
+        <div
+          className="hero-carousel__track"
+          style={{ transform: `translateX(-${active * 100}%)` }}
+        >
           {slides.map((slide, index) => (
             <div
               className={`hero hero--${slide.tone}`}
@@ -130,7 +160,9 @@ export default function Hero() {
                 <p>{slide.text}</p>
                 <div className="hero__buttons">
                   <SlideLink item={slide.primary} className="btn btn--cyan" />
-                  {slide.secondary && <SlideLink item={slide.secondary} className="btn btn--glass" />}
+                  {slide.secondary && (
+                    <SlideLink item={slide.secondary} className="btn btn--glass" />
+                  )}
                 </div>
                 {slide.stats && (
                   <div className="hero__stats">
@@ -166,10 +198,20 @@ export default function Hero() {
           ))}
         </div>
 
-        <button className="hero-carousel__arrow hero-carousel__arrow--prev" type="button" onClick={() => go(active - 1)} aria-label="Попередній банер">
+        <button
+          className="hero-carousel__arrow hero-carousel__arrow--prev"
+          type="button"
+          onClick={() => go(active - 1)}
+          aria-label="Попередній банер"
+        >
           <ChevronLeft size={20} />
         </button>
-        <button className="hero-carousel__arrow hero-carousel__arrow--next" type="button" onClick={() => go(active + 1)} aria-label="Наступний банер">
+        <button
+          className="hero-carousel__arrow hero-carousel__arrow--next"
+          type="button"
+          onClick={() => go(active + 1)}
+          aria-label="Наступний банер"
+        >
           <ChevronRight size={20} />
         </button>
 

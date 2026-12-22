@@ -3,7 +3,16 @@ import { Link } from 'react-router-dom';
 import { categories } from '../data/products';
 import logo from '../assets/logo.PNG';
 
-export default function Header({ cartCount, search, onSearchChange, onCartOpen, favoritesCount = 0, onFavoritesOpen, onAccountOpen, user }) {
+export default function Header({
+  cartCount,
+  search,
+  onSearchChange,
+  onCartOpen,
+  favoritesCount = 0,
+  onFavoritesOpen,
+  onAccountOpen,
+  user,
+}) {
   return (
     <>
       {/* Верхня сервісна смуга: місто, інформаційні посилання та контакти. */}

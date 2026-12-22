@@ -4,6 +4,8 @@ import ProductPage from './pages/ProductPage';
 import CatalogPage from './pages/CatalogPage';
 import HomePage from './HomePage';
 import CartModal from './components/CartModal';
+import PageTransition from './components/PageTransition';
+import './styles/animations.scss';
 import ThemeToggle from './components/ThemeToggle';
 import AuthModal from './components/AuthModal';
 import FavoritesModal from './components/FavoritesModal';
@@ -62,7 +64,8 @@ export default function App() {
     );
   };
 
-  const handleRemove = (id) => setCartItems((items) => items.filter((item) => item.product.id !== id));
+  const handleRemove = (id) =>
+    setCartItems((items) => items.filter((item) => item.product.id !== id));
   const closeCart = () => setIsCartOpen(false);
 
   // Props shared by every page that renders the header or favorite buttons
@@ -79,36 +82,35 @@ export default function App() {
 
   return (
     <>
-    <ThemeToggle />
-    <Routes>
-      <Route path="/" element={<HomePage {...shared} />} />
-      <Route path="/catalog" element={<CatalogPage {...shared} />} />
-      <Route
-        path="/product/:slug"
-        element={<ProductPage products={products} {...shared} />}
+      <ThemeToggle />
+      <PageTransition>
+        <Routes>
+          <Route path="/" element={<HomePage {...shared} />} />
+          <Route path="/catalog" element={<CatalogPage {...shared} />} />
+          <Route path="/product/:slug" element={<ProductPage products={products} {...shared} />} />
+        </Routes>
+      </PageTransition>
+      <CartModal
+        isOpen={isCartOpen}
+        items={cartItems}
+        onClose={closeCart}
+        onChangeQuantity={handleChangeQuantity}
+        onRemove={handleRemove}
       />
-    </Routes>
-    <CartModal
-      isOpen={isCartOpen}
-      items={cartItems}
-      onClose={closeCart}
-      onChangeQuantity={handleChangeQuantity}
-      onRemove={handleRemove}
-    />
-    <AuthModal
-      isOpen={isAuthOpen}
-      user={user}
-      onClose={() => setIsAuthOpen(false)}
-      onAuthorize={handleAuthorize}
-      onLogout={handleLogout}
-    />
-    <FavoritesModal
-      isOpen={isFavoritesOpen}
-      items={favoriteProducts}
-      onClose={() => setIsFavoritesOpen(false)}
-      onRemove={toggleFavorite}
-      onAddToCart={handleAddToCart}
-    />
+      <AuthModal
+        isOpen={isAuthOpen}
+        user={user}
+        onClose={() => setIsAuthOpen(false)}
+        onAuthorize={handleAuthorize}
+        onLogout={handleLogout}
+      />
+      <FavoritesModal
+        isOpen={isFavoritesOpen}
+        items={favoriteProducts}
+        onClose={() => setIsFavoritesOpen(false)}
+        onRemove={toggleFavorite}
+        onAddToCart={handleAddToCart}
+      />
     </>
   );
 }
