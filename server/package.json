@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "node --env-file=.env --watch server.js",
     "start": "node server.js",
-    "seed": "node --env-file=.env db/seed.js"
+    "seed": "node --env-file=.env db/seed.js",
+    "test": "node --env-file=.env --test --test-concurrency=1 \"test/**/*.test.js\"",
+    "migrate": "node --env-file=.env db/migrate.js"
   },
   "keywords": [],
   "author": "",
