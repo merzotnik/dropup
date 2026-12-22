@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import ProductPage from './pages/ProductPage';
 import CatalogPage from './pages/CatalogPage';
@@ -10,6 +10,7 @@ import ThemeToggle from './components/ThemeToggle';
 import AuthModal from './components/AuthModal';
 import FavoritesModal from './components/FavoritesModal';
 import { useCatalog } from './data/CatalogContext';
+import { getCurrentUser } from './data/authApi';
 
 export default function App() {
   const { products } = useCatalog();
@@ -18,22 +19,22 @@ export default function App() {
   const [favoriteIds, setFavoriteIds] = useState([]);
   const [isFavoritesOpen, setIsFavoritesOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
-  // Demo session: only name and email are kept (no password), until a backend exists
-  const [user, setUser] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem('dropup-user'));
-    } catch {
-      return null;
-    }
-  });
+  const [user, setUser] = useState(null);
+
+  // The session cookie is httpOnly, so only the server knows who is signed in
+  useEffect(() => {
+    // Left over from the demo version
+    localStorage.removeItem('dropup-user');
+    getCurrentUser()
+      .then((current) => setUser((existing) => existing ?? current))
+      .catch((err) => console.error(err));
+  }, []);
 
   const handleAuthorize = (nextUser) => {
-    localStorage.setItem('dropup-user', JSON.stringify(nextUser));
     setUser(nextUser);
     setIsAuthOpen(false);
   };
   const handleLogout = () => {
-    localStorage.removeItem('dropup-user');
     setUser(null);
     setIsAuthOpen(false);
   };

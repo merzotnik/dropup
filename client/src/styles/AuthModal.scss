@@ -98,7 +98,9 @@
     input { margin-top: 2px; accent-color: $blue; }
   }
 
-  &__error { margin: 0; color: #e5484d; font-size: 12px; }
+  &__error { margin: 0; color: $danger; font-size: 12px; }
+  // Beats the muted text color of the profile paragraphs
+  &__profile &__error { color: $danger; }
 
   &__submit {
     width: 100%;
@@ -112,6 +114,7 @@
     cursor: pointer;
 
     &:hover { filter: brightness(1.08); }
+    &:disabled { opacity: 0.6; cursor: wait; }
   }
 }
 
