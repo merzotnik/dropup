@@ -42,7 +42,7 @@ export function createApp({ pool, limits }) {
       return res.status(err.status).json({ error: 'Некоректний запит' });
     }
     console.error(err.message);
-    res.status(500).json({ error: 'Server error' });
+    res.status(500).json({ error: 'Помилка сервера. Спробуйте пізніше' });
   });
 
   return app;
