@@ -1,4 +1,5 @@
 import express from 'express';
+import { createAuthRouter } from './auth/routes.js';
 
 // Builds the app around a database pool, so tests can pass their own
 export function createApp({ pool }) {
@@ -29,8 +30,14 @@ export function createApp({ pool }) {
     res.json(rows);
   });
 
+  app.use('/api/auth', createAuthRouter({ pool }));
+
   // Express 5 passes errors from async routes here
   app.use((err, req, res, next) => {
+    // Client mistakes such as broken JSON keep their 4xx status
+    if (err.status >= 400 && err.status < 500) {
+      return res.status(err.status).json({ error: 'Некоректний запит' });
+    }
     console.error(err.message);
     res.status(500).json({ error: 'Server error' });
   });
