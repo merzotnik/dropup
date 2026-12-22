@@ -1,15 +1,18 @@
 import { useState } from 'react';
 import { Banknote, CircleMinus, Truck, Wallet } from 'lucide-react';
 import { useCabinet } from '../CabinetContext';
-import { FINANCE_TABS } from '../demoData';
-import { financeSummary, formatDate, money } from '../helpers';
+import { FINANCE_TABS, OWN } from '../demoData';
+import { financeSummary, formatDate, money, visibleTo } from '../helpers';
 import { Chips, DataTable, Panel, StatCard } from '../ui';
 
 const TABS = [...FINANCE_TABS, { key: 'history', label: 'Історія балансу' }];
 const typeLabel = (type) => FINANCE_TABS.find((tab) => tab.key === type).label;
 
-export default function Finance() {
-  const { transactions, orders } = useCabinet();
+export default function Finance({ viewer }) {
+  const all = useCabinet();
+  const transactions = visibleTo(viewer, all.transactions, OWN);
+  const orders = visibleTo(viewer, all.orders, OWN);
+  const own = viewer.role === 'dropshipper';
   const [tab, setTab] = useState('history');
   const [search, setSearch] = useState('');
   const summary = financeSummary(transactions, orders);
@@ -23,6 +26,7 @@ export default function Finance() {
     { key: 'date', label: 'Дата', render: (row) => formatDate(row.date) },
     { key: 'type', label: 'Тип', render: (row) => typeLabel(row.type) },
     { key: 'amount', label: 'Сума', render: (row) => money(row.amount) },
+    ...(own ? [] : [{ key: 'owner', label: 'Дропшипер' }]),
     { key: 'status', label: 'Статус' },
     { key: 'note', label: 'Опис' },
   ];
@@ -30,7 +34,7 @@ export default function Finance() {
   return (
     <>
       <div className="cab-stats">
-        <StatCard icon={Wallet} label="Мій баланс" value={money(summary.balance)} hint="Поточний баланс" />
+        <StatCard icon={Wallet} label={own ? 'Мій баланс' : 'Баланс дропшиперів'} value={money(summary.balance)} hint="Поточний баланс" />
         <StatCard icon={Banknote} label="Виплачено" value={money(summary.paid)} hint="Всього виплачено" tone="cyan" />
         <StatCard icon={CircleMinus} label="Списано" value={money(summary.writtenOff)} hint="Всього списано" tone="danger" />
         <StatCard icon={Truck} label="В дорозі" value={money(summary.inTransit)} hint="В обробці" tone="warning" />

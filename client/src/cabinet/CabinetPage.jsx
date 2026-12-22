@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import CabinetLayout from './CabinetLayout';
+import { useCabinet } from './CabinetContext';
 import { ROLE_LABELS, SECTIONS, can } from './access';
 import Dashboard from './sections/Dashboard';
 import Orders from './sections/Orders';
@@ -23,6 +24,7 @@ const PREVIEW_KEY = 'dropup-preview-role';
 
 export default function CabinetPage({ user, authChecked, ...props }) {
   const { pathname } = useLocation();
+  const { users } = useCabinet();
   // Development only: look at the cabinet as another role without editing the database
   const [previewRole, setPreviewRole] = useState(() =>
     import.meta.env.DEV ? sessionStorage.getItem(PREVIEW_KEY) : null,
@@ -32,7 +34,12 @@ export default function CabinetPage({ user, authChecked, ...props }) {
   if (!authChecked) return <p className="cabinet-loading">Завантаження…</p>;
   if (!user) return <Navigate to="/" replace />;
 
-  const viewer = previewRole ? { ...user, role: previewRole } : user;
+  let viewer = previewRole ? { ...user, role: previewRole } : user;
+  // The manager preview follows the rights set for the demo manager
+  if (previewRole === 'manager') {
+    const { permissions } = users.find((item) => item.role === 'manager');
+    viewer = { ...viewer, permissions };
+  }
   const key = pathname.split('/')[2] || 'dashboard';
   if (!can(viewer, key)) {
     return key === 'dashboard' ? <Navigate to="/" replace /> : <Navigate to="/cabinet" replace />;

@@ -3,11 +3,14 @@ import { Banknote, Box, FolderTree, Image, PackagePlus, Truck, Wallet } from 'lu
 import ProductCard from '../../components/ProductCard';
 import { can } from '../access';
 import { useCabinet } from '../CabinetContext';
-import { financeSummary, money, orderStats } from '../helpers';
+import { OWN } from '../demoData';
+import { financeSummary, money, orderStats, visibleTo } from '../helpers';
 import { EmptyState, Panel, StatCard } from '../ui';
 
 export default function Dashboard({ viewer, favorites, onToggleFavorite }) {
-  const { products, categories, banners, orders, transactions } = useCabinet();
+  const { products, categories, banners, ...all } = useCabinet();
+  const orders = visibleTo(viewer, all.orders, OWN);
+  const transactions = visibleTo(viewer, all.transactions, OWN);
   const stats = orderStats(orders);
   const finance = financeSummary(transactions, orders);
   const newOrders = orders.filter((order) => order.status === 'new').length;
@@ -20,12 +23,14 @@ export default function Dashboard({ viewer, favorites, onToggleFavorite }) {
     { key: 'orders', label: 'Обробити замовлення', icon: Box },
   ];
 
+  const allowed = actions.filter((action) => can(viewer, action.key));
+
   return (
     <>
       <p className="cab-lead">Вітаємо, {viewer.name}!</p>
       <div className="cab-stats">
         {can(viewer, 'finance') && (
-          <StatCard icon={Wallet} label="Баланс" value={money(finance.balance)} />
+          <StatCard icon={Wallet} label={viewer.role === 'dropshipper' ? 'Баланс' : 'Баланс дропшиперів'} value={money(finance.balance)} />
         )}
         {can(viewer, 'orders') && (
           <>
@@ -54,11 +59,10 @@ export default function Dashboard({ viewer, favorites, onToggleFavorite }) {
         </Link>
       )}
 
-      {can(viewer, 'products') && (
+      {allowed.length > 0 && (
         <Panel title="Швидкі дії">
           <div className="cab-actions">
-            {actions
-              .filter((action) => can(viewer, action.key))
+            {allowed
               .map(({ key, label, icon: Icon }) => (
                 <Link key={key} className="cab-actions__item" to={`/cabinet/${key}`}>
                   <Icon size={20} aria-hidden="true" />
@@ -76,7 +80,10 @@ export default function Dashboard({ viewer, favorites, onToggleFavorite }) {
               <ul className="cab-mini">
                 {popular.map((product) => (
                   <li key={product.id}>
-                    <Link className="cab-mini__item" to={`/product/${product.slug}`}>
+                    <Link
+                      className="cab-mini__item"
+                      to={product.demo ? '/cabinet/catalog' : `/product/${product.slug}`}
+                    >
                       {product.image ? (
                         <img src={product.image} alt={product.name} loading="lazy" />
                       ) : (
@@ -95,12 +102,13 @@ export default function Dashboard({ viewer, favorites, onToggleFavorite }) {
           <Panel title="Новинки" action={<Link to="/cabinet/catalog">Дивитись усі</Link>}>
             <div className="cab-grid">
               {latest.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  favorite={favorites.includes(product.id)}
-                  onToggleFavorite={onToggleFavorite}
-                />
+                <div key={product.id} className={product.demo ? 'cab-grid__item--demo' : undefined}>
+                  <ProductCard
+                    product={product}
+                    favorite={favorites.includes(product.id)}
+                    onToggleFavorite={onToggleFavorite}
+                  />
+                </div>
               ))}
             </div>
           </Panel>

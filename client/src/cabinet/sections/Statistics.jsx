@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { CircleX, Clock, PackageCheck, Plus, Undo2 } from 'lucide-react';
 import { useCabinet } from '../CabinetContext';
-import { chartPoints, money, orderStats } from '../helpers';
+import { OWN } from '../demoData';
+import { chartPoints, money, orderStats, visibleTo } from '../helpers';
 import { Chips, EmptyState, Panel, StatCard } from '../ui';
 
 const PERIODS = [
@@ -32,8 +33,8 @@ function periodDays(period, orders) {
   return Array.from({ length }, (_, i) => toIso(today - (length - 1 - i) * DAY_MS));
 }
 
-export default function Statistics() {
-  const { orders } = useCabinet();
+export default function Statistics({ viewer }) {
+  const orders = visibleTo(viewer, useCabinet().orders, OWN);
   const [period, setPeriod] = useState('30');
   const [unit, setUnit] = useState('count');
   const [shown, setShown] = useState('all');

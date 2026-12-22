@@ -80,13 +80,13 @@ $sidebar-width: 240px;
   &__topbar {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 8px;
     align-items: center;
-    padding: 14px 16px;
+    padding: 14px 12px;
     border-bottom: 1px solid $line;
   }
 
-  &__title { margin: 0 auto 0 0; color: $heading; font-size: 20px; }
+  &__title { margin: 0 auto 0 0; color: $heading; font-size: 17px; }
 
   &__search {
     display: flex;
@@ -119,7 +119,6 @@ $sidebar-width: 240px;
     cursor: pointer;
   }
 
-  // The theme button floats on the right edge, so phones keep a gutter for it
   &__content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px 16px 80px; }
 }
 
@@ -240,7 +239,7 @@ $sidebar-width: 240px;
     text-align: right;
     overflow-wrap: anywhere;
 
-    &::before { content: attr(data-label); color: $muted; text-align: left; }
+    &::before { content: attr(data-label); flex: none; color: $muted; text-align: left; }
   }
 }
 
@@ -337,6 +336,7 @@ $sidebar-width: 240px;
   gap: 12px;
 
   &__item { display: grid; grid-template-rows: 1fr auto; gap: 8px; min-width: 0; }
+  &__item--demo a { pointer-events: none; }
 }
 
 .cab-buy {
@@ -438,20 +438,40 @@ $sidebar-width: 240px;
   margin-bottom: 16px;
 
   span { display: flex; justify-content: space-between; }
-  progress { width: 100%; height: 6px; accent-color: $blue; }
+  // Both engines need the track and the value styled explicitly
+  progress {
+    width: 100%;
+    height: 6px;
+    border: 0;
+    border-radius: 999px;
+    overflow: hidden;
+    background: $soft;
+    color: $blue;
+    appearance: none;
 
-  &--cyan progress { accent-color: $cyan; }
-  &--danger progress { accent-color: $danger; }
-  &--warning progress { accent-color: $warning; }
+    &::-webkit-progress-bar { background: $soft; }
+    &::-webkit-progress-value { background: currentColor; }
+    &::-moz-progress-bar { background: currentColor; }
+  }
+
+  &--cyan progress { color: $cyan; }
+  &--danger progress { color: $danger; }
+  &--warning progress { color: $warning; }
+}
+
+// In the middle of the edge the theme button would cover table controls on phones
+@media (max-width: 899px) {
+  body:has(.cabinet) .theme-toggle { top: auto; bottom: 16px; }
 }
 
 @media (min-width: 900px) {
   .cabinet {
+    &__topbar { gap: 12px; padding: 14px 16px; }
     &__sidebar { visibility: visible; transform: none; }
     &__close, &__burger, &__backdrop { display: none; }
     &__main { margin-left: $sidebar-width; }
     &__search { order: 0; width: min(380px, 40%); margin-right: auto; }
-    &__title { margin: 0 12px 0 0; }
+    &__title { margin: 0 12px 0 0; font-size: 20px; }
     &__content { padding: 20px 56px 40px 24px; }
   }
 }

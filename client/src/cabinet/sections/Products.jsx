@@ -28,7 +28,10 @@ export default function Products() {
     }
     const id = form.id ?? Math.max(0, ...products.map((p) => p.id)) + 1;
     const previous = products.find((p) => p.id === id);
-    const product = { slug: `demo-${id}`, ...previous, ...form, id, name, price };
+    // A new product exists only in the cabinet, so it has no public page yet
+    const added = { slug: `demo-${id}`, icon: '📦', tone: 'blue', demo: true };
+    const sku = form.sku?.trim() || undefined;
+    const product = { ...(previous ?? added), ...form, id, name, price, sku };
     setProducts(previous ? products.map((p) => (p.id === id ? product : p)) : [product, ...products]);
     return setForm(null);
   };

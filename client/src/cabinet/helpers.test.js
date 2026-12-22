@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { paginate, orderStats, chartPoints, financeSummary } from './helpers.js';
+import { paginate, orderStats, chartPoints, financeSummary, visibleTo } from './helpers.js';
 
 test('paginate keeps the page inside the range', () => {
   assert.deepEqual(paginate([1, 2, 3], 9, 2), { items: [3], page: 2, pages: 2, from: 3, to: 3, total: 3 });
@@ -36,4 +36,13 @@ test('finance summary: balance is earnings minus payouts and write-offs', () => 
   );
 
   assert.deepEqual(summary, { balance: 60, paid: 30, writtenOff: 10, inTransit: 7 });
+});
+
+test('a dropshipper sees only own records, staff see everything', () => {
+  const list = [{ owner: 'Я' }, { owner: 'Інший' }];
+
+  assert.deepEqual(visibleTo({ role: 'dropshipper' }, list, 'Я'), [{ owner: 'Я' }]);
+  assert.equal(visibleTo({ role: 'admin' }, list, 'Я').length, 2);
+  assert.equal(visibleTo({ role: 'manager' }, list, 'Я').length, 2);
+  assert.deepEqual(visibleTo(null, list, 'Я'), []);
 });

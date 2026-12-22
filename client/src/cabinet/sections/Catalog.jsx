@@ -79,7 +79,7 @@ export default function Catalog({ favorites, onToggleFavorite, onAddToCart }) {
         {pager.items.length ? (
           <div className="cab-grid">
             {pager.items.map((product) => (
-              <div className="cab-grid__item" key={product.id}>
+              <div className={`cab-grid__item ${product.demo ? 'cab-grid__item--demo' : ''}`} key={product.id}>
                 <ProductCard
                   product={product}
                   favorite={favorites.includes(product.id)}

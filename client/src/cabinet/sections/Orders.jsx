@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { canManageOrders } from '../access';
 import { useCabinet } from '../CabinetContext';
-import { ORDER_STATUSES } from '../demoData';
-import { formatDate, money } from '../helpers';
+import { ORDER_STATUSES, OWN } from '../demoData';
+import { formatDate, money, visibleTo } from '../helpers';
 import { Chips, DataTable, Panel } from '../ui';
 
 const STATUS_OPTIONS = [
@@ -18,7 +18,7 @@ export default function Orders({ viewer }) {
   const [filters, setFilters] = useState(emptyFilters);
   const editable = canManageOrders(viewer);
 
-  const rows = orders.filter(
+  const rows = visibleTo(viewer, orders, OWN).filter(
     (order) =>
       (status === 'all' || order.status === status) &&
       (!filters.date || order.date === filters.date) &&
@@ -46,6 +46,7 @@ export default function Orders({ viewer }) {
     { key: 'id', label: '№' },
     { key: 'date', label: 'Дата', render: (row) => formatDate(row.date) },
     { key: 'customer', label: 'ПІБ / телефон', render: (row) => `${row.customer}, ${row.phone}` },
+    ...(editable ? [{ key: 'owner', label: 'Дропшипер' }] : []),
     { key: 'total', label: 'Сума', render: (row) => money(row.total) },
     { key: 'profit', label: 'Заробіток', render: (row) => money(row.profit) },
     { key: 'delivery', label: 'Доставка', render: (row) => `${row.delivery} ${row.ttn}` },

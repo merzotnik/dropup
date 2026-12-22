@@ -63,3 +63,9 @@ export function financeSummary(transactions, orders) {
     inTransit: sum(orders.filter((order) => IN_WORK.includes(order.status)), 'profit'),
   };
 }
+
+// Demo records carry an owner: a dropshipper gets only theirs, staff get all
+export function visibleTo(user, list, ownName) {
+  if (!user) return [];
+  return user.role === 'dropshipper' ? list.filter((item) => item.owner === ownName) : list;
+}
