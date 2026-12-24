@@ -49,6 +49,7 @@
 import { Link } from 'react-router-dom';
 import { Heart } from 'lucide-react';
 import '../styles/product-photo.scss';
+import CategoryIcon from './CategoryIcon';
 
 export default function ProductCard({ product, favorite, onToggleFavorite }) {
   const productUrl = `/product/${product.slug ?? product.id}`;
@@ -90,7 +91,9 @@ export default function ProductCard({ product, favorite, onToggleFavorite }) {
               loading="lazy"
             />
           ) : (
-            <span className="product-emoji">{product.icon}</span>
+            <span className="product-emoji">
+              <CategoryIcon category={product.category} size={64} />
+            </span>
           )}
         </Link>
       </div>

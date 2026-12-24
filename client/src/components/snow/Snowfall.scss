@@ -1,0 +1,37 @@
+@use '../../styles/variables' as *;
+
+// Above the page, below modal windows; never catches clicks
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 920;
+  pointer-events: none;
+  color: rgba($blue, 0.45);
+}
+
+[data-theme='dark'] .snowfall { color: rgba(#fff, 0.75); }
+
+.snow-toggle {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 930;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid $line;
+  border-radius: 50%;
+  background: $surface;
+  box-shadow: 0 6px 18px rgba($navy, 0.2);
+  color: $muted;
+  cursor: pointer;
+
+  &--on { color: $blue; }
+}
+
+// The cabinet menu occupies the left edge on wide screens
+@media (min-width: 900px) {
+  body:has(.cabinet) .snow-toggle { left: 256px; }
+}

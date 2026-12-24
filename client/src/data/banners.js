@@ -1,4 +1,8 @@
 // Home page banners. The cabinet edits a copy of this list (demo only).
+import {
+  BatteryCharging, CookingPot, Flame, Flashlight, Package, Sparkles, Tag, Wind,
+} from 'lucide-react';
+
 export const banners = [
   {
     id: 'start',
@@ -6,7 +10,7 @@ export const banners = [
     eyebrow: 'Прямий постачальник · Одеса',
     title: { before: 'Дропшипінг, що', accent: 'піднімає ваші', after: 'продажі вгору' },
     text: 'Тисячі товарів у наявності на власному складі, відправка в день замовлення та готові підвантаження для вашого магазину чи Prom.',
-    primary: { label: 'Стати дропшипером', href: '#how' },
+    primary: { label: 'Стати дропшипером', register: true },
     secondary: { label: 'Переглянути каталог', to: '/catalog' },
     stats: [
       { value: '12 000+', label: 'товарів у наявності' },
@@ -14,8 +18,9 @@ export const banners = [
       { value: '98%', label: 'відправок у той же день' },
     ],
     art: {
-      top: '📦 ТТН створено',
-      emoji: '🍟',
+      topIcon: Package,
+      top: 'ТТН створено',
+      icon: CookingPot,
       name: 'Аерофритюрниця 6 л, 1800 Вт',
       price: '2 055 грн',
       note: 'Нова Пошта · сьогодні',
@@ -30,8 +35,9 @@ export const banners = [
     text: 'Поповнюємо асортимент новинками — продавайте першими, поки конкуренти ще не помітили тренд.',
     primary: { label: 'Дивитись новинки', to: '/catalog' },
     art: {
-      top: '🆕 Новинка',
-      emoji: '🧹',
+      topIcon: Sparkles,
+      top: 'Новинка',
+      icon: Wind,
       name: 'Безпровідний пилосос ZP-2001',
       price: '1 374 грн',
       note: 'В наявності · 23 шт',
@@ -47,8 +53,9 @@ export const banners = [
     primary: { label: 'До хітів продажів', href: '#hits' },
     secondary: { label: 'Усі категорії', to: '/catalog' },
     art: {
-      top: '🔥 Хіт',
-      emoji: '🔋',
+      topIcon: Flame,
+      top: 'Хіт',
+      icon: BatteryCharging,
       name: 'Повербанк 30000 mAh, 22.5W',
       price: '1 366 грн',
       note: 'Нова Пошта · сьогодні',
@@ -63,8 +70,9 @@ export const banners = [
     text: 'Акційні позиції з вищою маржею для вашого магазину. Кількість обмежена.',
     primary: { label: 'Перейти до акцій', to: '/catalog' },
     art: {
-      top: '🏷️ -15%',
-      emoji: '🔦',
+      topIcon: Tag,
+      top: '-15%',
+      icon: Flashlight,
       name: 'LED-ліхтар на сонячній батареї',
       price: '236 грн',
       note: 'Кількість обмежена',

@@ -1,4 +1,6 @@
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import CategoryIcon from './CategoryIcon';
 
 export default function Categories({ categories, activeCategory, onSelect }) {
   return (
@@ -8,9 +10,9 @@ export default function Categories({ categories, activeCategory, onSelect }) {
           <h2>Популярні категорії</h2>
           <p>Обирай нішу — ми вже підготували товари, фото та описи</p>
         </div>
-        <a href="#new">
+        <Link to="/catalog">
           Усі категорії <ArrowRight size={14} />
-        </a>
+        </Link>
       </div>
       <div className="categories-grid">
         {categories.map((category) => (
@@ -19,7 +21,9 @@ export default function Categories({ categories, activeCategory, onSelect }) {
             key={category.name}
             onClick={() => onSelect(category.name)}
           >
-            <span>{category.icon}</span>
+            <span>
+              <CategoryIcon category={category.name} size={28} />
+            </span>
             <b>{category.name}</b>
             <small>{category.count}</small>
           </button>

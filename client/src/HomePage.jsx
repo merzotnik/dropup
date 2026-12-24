@@ -46,6 +46,7 @@ export default function HomePage({
   onFavoritesOpen,
   user,
   onAccountOpen,
+  onRegister,
 }) {
   const { products, categories } = useCatalog();
   // Локальний стан демоверсії. Пізніше його можна замінити даними з backend API.
@@ -77,7 +78,7 @@ export default function HomePage({
         onAccountOpen={onAccountOpen}
       />
       <main className="page-shell">
-        <Hero />
+        <Hero onRegister={onRegister} />
         <Benefits />
         <Categories
           categories={categories}
@@ -98,7 +99,7 @@ export default function HomePage({
             setSearch('');
           }}
         />
-        <GettingStarted />
+        <GettingStarted onRegister={onRegister} />
         <ProductSection
           title="Хіти продажів"
           subtitle="Товари, які найкраще продають наші партнери цього тижня"

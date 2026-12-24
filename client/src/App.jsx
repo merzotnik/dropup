@@ -8,6 +8,7 @@ import CartModal from './components/CartModal';
 import PageTransition from './components/PageTransition';
 import './styles/animations.scss';
 import ThemeToggle from './components/ThemeToggle';
+import Snowfall from './components/snow/Snowfall';
 import AuthModal from './components/AuthModal';
 import FavoritesModal from './components/FavoritesModal';
 import { useCatalog } from './data/CatalogContext';
@@ -20,6 +21,7 @@ export default function App() {
   const [favoriteIds, setFavoriteIds] = useState([]);
   const [isFavoritesOpen, setIsFavoritesOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [authMode, setAuthMode] = useState('login');
   const [user, setUser] = useState(null);
   const [authChecked, setAuthChecked] = useState(false);
   const navigate = useNavigate();
@@ -74,6 +76,12 @@ export default function App() {
     setCartItems((items) => items.filter((item) => item.product.id !== id));
   const closeCart = () => setIsCartOpen(false);
 
+  const openAuth = (mode) => {
+    if (user) return navigate('/cabinet');
+    setAuthMode(mode);
+    return setIsAuthOpen(true);
+  };
+
   // Props shared by every page that renders the header or favorite buttons
   const shared = {
     cartCount,
@@ -84,12 +92,14 @@ export default function App() {
     onAddToCart: handleAddToCart,
     user,
     // A signed-in user goes straight to the cabinet
-    onAccountOpen: () => (user ? navigate('/cabinet') : setIsAuthOpen(true)),
+    onAccountOpen: () => openAuth('login'),
+    onRegister: () => openAuth('register'),
   };
 
   return (
     <>
       <ThemeToggle />
+      <Snowfall />
       <PageTransition>
         <Routes>
           <Route path="/" element={<HomePage {...shared} />} />
@@ -117,6 +127,7 @@ export default function App() {
       />
       <AuthModal
         isOpen={isAuthOpen}
+        initialMode={authMode}
         user={user}
         onClose={() => setIsAuthOpen(false)}
         onAuthorize={handleAuthorize}

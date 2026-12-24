@@ -5,12 +5,19 @@ import { banners as slides } from '../data/banners';
 
 const AUTOPLAY_MS = 6000;
 
-function SlideLink({ item, className }) {
+function SlideLink({ item, className, onRegister }) {
   const content = (
     <>
       {item.label} {className.includes('cyan') && <ArrowRight size={16} />}
     </>
   );
+  if (item.register) {
+    return (
+      <button type="button" className={className} onClick={onRegister}>
+        {content}
+      </button>
+    );
+  }
   return item.to ? (
     <Link className={className} to={item.to}>
       {content}
@@ -22,7 +29,7 @@ function SlideLink({ item, className }) {
   );
 }
 
-export default function Hero() {
+export default function Hero({ onRegister }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -72,7 +79,7 @@ export default function Hero() {
                 </h1>
                 <p>{slide.text}</p>
                 <div className="hero__buttons">
-                  <SlideLink item={slide.primary} className="btn btn--cyan" />
+                  <SlideLink item={slide.primary} className="btn btn--cyan" onRegister={onRegister} />
                   {slide.secondary && (
                     <SlideLink item={slide.secondary} className="btn btn--glass" />
                   )}
@@ -91,8 +98,12 @@ export default function Hero() {
               <div className="hero-art" aria-hidden="true">
                 <div className="hero-art__glow" />
                 <div className="shipping-card">
-                  <span className="shipping-card__top">{slide.art.top}</span>
-                  <div className="shipping-card__emoji">{slide.art.emoji}</div>
+                  <span className="shipping-card__top">
+                    <slide.art.topIcon size={13} aria-hidden="true" /> {slide.art.top}
+                  </span>
+                  <div className="shipping-card__emoji">
+                    <slide.art.icon size={56} strokeWidth={1.5} aria-hidden="true" />
+                  </div>
                   <b>{slide.art.name}</b>
                   <strong>{slide.art.price}</strong>
                   <small>{slide.art.note}</small>

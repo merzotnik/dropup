@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { X, Trash2 } from 'lucide-react';
 import '../styles/CartModal.scss';
+import CategoryIcon from './CategoryIcon';
 
 export default function FavoritesModal({ isOpen, items, onClose, onRemove, onAddToCart }) {
   // Close on Escape and lock page scroll while the modal is open
@@ -41,7 +42,9 @@ export default function FavoritesModal({ isOpen, items, onClose, onRemove, onAdd
           <ul className="cart-modal__list">
             {items.map((product) => (
               <li className="cart-modal__item cart-modal__item--favorite" key={product.id}>
-                <span className="cart-modal__icon">{product.icon}</span>
+                <span className="cart-modal__icon">
+                    <CategoryIcon category={product.category} size={28} />
+                  </span>
                 <div className="cart-modal__info">
                   <Link to={`/product/${product.slug ?? product.id}`} onClick={onClose}>
                     <strong>{product.name}</strong>

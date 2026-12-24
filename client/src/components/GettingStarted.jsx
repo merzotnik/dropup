@@ -11,7 +11,7 @@ const steps = [
   ],
 ];
 
-export default function GettingStarted() {
+export default function GettingStarted({ onRegister }) {
   return (
     <section className="getting-started" id="how">
       <div className="getting-started__top">
@@ -19,9 +19,9 @@ export default function GettingStarted() {
           <h2>Як почати заробляти з DropUp</h2>
           <p>4 кроки — і ваші перші продажі уже сьогодні</p>
         </div>
-        <a className="btn btn--cyan" href="#register">
+        <button type="button" className="btn btn--cyan" onClick={onRegister}>
           Зареєструватися безкоштовно <ArrowRight size={15} />
-        </a>
+        </button>
       </div>
       <div className="steps">
         {steps.map(([number, title, text]) => (

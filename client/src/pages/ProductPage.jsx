@@ -3,6 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { useCatalog } from '../data/CatalogContext';
+import CategoryIcon from '../components/CategoryIcon';
+import { Heart } from 'lucide-react';
 import '../styles/ProductPage.scss';
 
 /**
@@ -143,11 +145,7 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0,
                       product.tone ? `visual--${product.tone}` : ''
                     }`}
                   >
-                    {product.icon ? (
-                      <span style={{ fontSize: 120 }}>{product.icon}</span>
-                    ) : (
-                      'Фото товару'
-                    )}
+                    <CategoryIcon category={product.category} size={120} />
                   </div>
                 )}
                 {images.length > 1 && (
@@ -201,7 +199,7 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0,
                   onClick={() => onToggleFavorite?.(product.id)}
                   aria-label="Додати в обране"
                 >
-                  {isFavorite ? '♥' : '♡'}
+                  <Heart size={20} fill={isFavorite ? 'currentColor' : 'none'} />
                 </button>
               </div>
 
@@ -235,7 +233,7 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0,
               {images[0] ? (
                 <img src={images[0]} alt="" />
               ) : (
-                product.icon && <span style={{ fontSize: 48 }}>{product.icon}</span>
+                <CategoryIcon category={product.category} size={48} />
               )}
               <div>
                 <strong>{productName}</strong>
@@ -267,7 +265,7 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0,
                         {itemImage ? (
                           <img src={itemImage} alt={itemName} />
                         ) : (
-                          <span style={{ fontSize: 56 }}>{item.icon ?? 'Фото'}</span>
+                          <CategoryIcon category={item.category} size={56} />
                         )}
                       </div>
                       <strong>{itemName}</strong>

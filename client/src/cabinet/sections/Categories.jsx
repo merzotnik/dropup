@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useCabinet } from '../CabinetContext';
 import { DataTable, Panel } from '../ui';
+import CategoryIcon from '../../components/CategoryIcon';
 
 export default function Categories() {
   const { categories, setCategories, products, setProducts } = useCabinet();
@@ -20,7 +21,7 @@ export default function Categories() {
       setCategories(categories.map((c) => (c.name === editing ? { ...c, name: next } : c)));
       setProducts(products.map((p) => (p.category === editing ? { ...p, category: next } : p)));
     } else {
-      setCategories([...categories, { name: next, icon: '📦' }]);
+      setCategories([...categories, { name: next }]);
     }
     setName('');
     setEditing(null);
@@ -28,7 +29,12 @@ export default function Categories() {
   };
 
   const columns = [
-    { key: 'name', label: 'Категорія', render: (row) => `${row.icon} ${row.name}` },
+    { key: 'name', label: 'Категорія', render: (row) => (
+      <span className="cab-product">
+        <CategoryIcon category={row.name} />
+        {row.name}
+      </span>
+    ) },
     { key: 'count', label: 'Товарів', render: (row) => countIn(row.name) },
     {
       key: 'actions',

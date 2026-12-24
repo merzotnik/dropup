@@ -6,6 +6,7 @@ import { useCabinet } from '../CabinetContext';
 import { OWN } from '../demoData';
 import { financeSummary, money, orderStats, visibleTo } from '../helpers';
 import { EmptyState, Panel, StatCard } from '../ui';
+import CategoryIcon from '../../components/CategoryIcon';
 
 export default function Dashboard({ viewer, favorites, onToggleFavorite }) {
   const { products, categories, banners, ...all } = useCabinet();
@@ -87,7 +88,9 @@ export default function Dashboard({ viewer, favorites, onToggleFavorite }) {
                       {product.image ? (
                         <img src={product.image} alt={product.name} loading="lazy" />
                       ) : (
-                        <span className="cab-mini__icon">{product.icon}</span>
+                        <span className="cab-mini__icon">
+                          <CategoryIcon category={product.category} />
+                        </span>
                       )}
                       <span className="cab-mini__name">{product.name}</span>
                       <b>{money(product.price)}</b>

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { X, Trash2 } from 'lucide-react';
 import '../styles/CartModal.scss';
+import CategoryIcon from './CategoryIcon';
 
 export default function CartModal({ isOpen, items, onClose, onChangeQuantity, onRemove }) {
   // Close on Escape and lock page scroll while the modal is open
@@ -42,7 +43,9 @@ export default function CartModal({ isOpen, items, onClose, onChangeQuantity, on
           <ul className="cart-modal__list">
             {items.map(({ product, quantity }) => (
               <li className="cart-modal__item" key={product.id}>
-                <span className="cart-modal__icon">{product.icon}</span>
+                <span className="cart-modal__icon">
+                    <CategoryIcon category={product.category} size={28} />
+                  </span>
                 <div className="cart-modal__info">
                   <strong>{product.name}</strong>
                   <span>{(product.price * quantity).toLocaleString('uk-UA')} грн</span>

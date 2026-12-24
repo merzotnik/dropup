@@ -6,7 +6,7 @@ import '../styles/AuthModal.scss';
 
 const emptyForm = { firstName: '', lastName: '', email: '', password: '', agree: false };
 
-export default function AuthModal({ isOpen, user, onClose, onAuthorize, onLogout }) {
+export default function AuthModal({ isOpen, user, onClose, onAuthorize, onLogout, initialMode = 'login' }) {
   const [mode, setMode] = useState('login');
   const [form, setForm] = useState(emptyForm);
   const [showPassword, setShowPassword] = useState(false);
@@ -25,6 +25,11 @@ export default function AuthModal({ isOpen, user, onClose, onAuthorize, onLogout
       document.body.style.overflow = previousOverflow;
     };
   }, [isOpen, onClose]);
+
+  // The button that opened the window decides which tab is shown
+  useEffect(() => {
+    if (isOpen) setMode(initialMode);
+  }, [isOpen, initialMode]);
 
   // Start from a clean form every time the modal opens
   useEffect(() => {

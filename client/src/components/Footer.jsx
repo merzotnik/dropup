@@ -1,5 +1,6 @@
 import { Send, Instagram, Facebook, Youtube } from 'lucide-react';
 import logo from '../assets/logo.PNG';
+import { MapPin } from 'lucide-react';
 
 const columns = [
   [
@@ -69,7 +70,7 @@ export default function Footer() {
           <b>+38 (0XX) XXX-XX-XX</b>
           <a href="mailto:info@dropup.com.ua">info@dropup.com.ua</a>
           <p>
-            📍 Одеса, Одеська область
+            <MapPin size={14} aria-hidden="true" /> Одеса, Одеська область
             <br />
             Пн–Пт 09:00–18:00, Сб–Нд 09:00–16:00
           </p>

@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import ProductCard from '../components/ProductCard';
 import { useCatalog } from '../data/CatalogContext';
 import '../styles/CatalogPage.scss';
+import { LayoutGrid } from 'lucide-react';
+import CategoryIcon from '../components/CategoryIcon';
 
 // Popular first: hits, then the highest margin
 const byPopularity = (a, b) => Number(!!b.hit) - Number(!!a.hit) || b.margin - a.margin;
@@ -12,7 +14,9 @@ const byPopularity = (a, b) => Number(!!b.hit) - Number(!!a.hit) || b.margin - a
 export default function CatalogPage({ cartCount, onCartOpen, favorites, onToggleFavorite: toggleFavorite, onFavoritesOpen, user, onAccountOpen }) {
   const { products, categories, loading, error } = useCatalog();
   const [searchParams] = useSearchParams();
-  const [search, setSearch] = useState('');
+  const urlQuery = searchParams.get('q') ?? '';
+  const [search, setSearch] = useState(urlQuery);
+  useEffect(() => setSearch(urlQuery), [urlQuery]);
 
   const activeCategory = searchParams.get('category') ?? '';
   const isKnownCategory = categories.some((category) => category.name === activeCategory);
@@ -53,7 +57,9 @@ export default function CatalogPage({ cartCount, onCartOpen, favorites, onToggle
             <ul>
               <li>
                 <Link className={!selected ? 'is-active' : ''} to="/catalog">
-                  <span>🛍️</span>
+                  <span>
+                    <LayoutGrid size={18} aria-hidden="true" />
+                  </span>
                   Усі категорії
                   <small>{products.length}</small>
                 </Link>
@@ -64,7 +70,9 @@ export default function CatalogPage({ cartCount, onCartOpen, favorites, onToggle
                     className={selected === category.name ? 'is-active' : ''}
                     to={`/catalog?category=${encodeURIComponent(category.name)}`}
                   >
-                    <span>{category.icon}</span>
+                    <span>
+                      <CategoryIcon category={category.name} />
+                    </span>
                     {category.name}
                     <small>{products.filter((item) => item.category === category.name).length}</small>
                   </Link>

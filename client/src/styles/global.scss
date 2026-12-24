@@ -131,8 +131,6 @@ button {
 }
 .searchbar {
   display: flex;
-  flex: 1;
-  min-width: 180px;
   height: 42px;
   border: 1px solid $line;
   border-radius: 9px;
@@ -227,26 +225,6 @@ button {
   display: none;
   border: 0;
   background: transparent;
-}
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 21px;
-  min-height: 38px;
-  overflow: hidden;
-  white-space: nowrap;
-  font-size: 11px;
-  font-weight: 600;
-}
-.nav a {
-  color: #fff;
-}
-.nav .nav__sale {
-  color: #f18a22;
-}
-.nav .nav__download {
-  margin-left: auto;
-  color: $blue;
 }
 .hero-grid {
   display: flex;
@@ -813,6 +791,8 @@ button {
   border-radius: 50%;
   color: $muted;
   background: rgba(255, 255, 255, 0.9);
+  // Default button padding pushes the icon off centre
+  padding: 0;
 }
 .favorite-button.is-favorite {
   color: #ef476f;
@@ -841,7 +821,8 @@ button {
 }
 .product-card h3 {
   display: -webkit-box;
-  min-height: 35px;
+  // Exactly two lines: a taller box would show half of a third one
+  height: 2.7em;
   margin: 6px 0 4px;
   overflow: hidden;
   -webkit-box-orient: vertical;
@@ -1243,9 +1224,6 @@ button {
   .wallet {
     display: none;
   }
-  .nav {
-    gap: 15px;
-  }
   .hero {
     min-height: 330px;
     padding: 28px;
@@ -1300,8 +1278,6 @@ button {
     display: none;
   }
   .searchbar {
-    order: 3;
-    flex-basis: 100%;
     height: 39px;
   }
   .searchbar__category {
@@ -1323,9 +1299,6 @@ button {
   .mobile-menu {
     display: block;
     color: $heading;
-  }
-  .nav {
-    display: none;
   }
   .hero-grid {
     grid-template-columns: 1fr;
@@ -1573,44 +1546,6 @@ button {
   }
 }
 
-/* Catalog dropdown in the header */
-.catalog-menu {
-  position: relative;
-
-  &__list {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    z-index: 100;
-    display: none;
-    min-width: 270px;
-    margin: 0;
-    padding: 8px;
-    list-style: none;
-    background: $surface;
-    border: 1px solid $line;
-    border-radius: 12px;
-    box-shadow: 0 16px 40px rgba($navy, 0.25);
-
-    a {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      color: $text;
-      font-weight: 600;
-      text-decoration: none;
-
-      &:hover { background: $bg; color: $blue; }
-    }
-  }
-
-  // padding-top bridge keeps the menu open while the cursor moves down to it
-  &:hover &__list,
-  &:focus-within &__list { display: block; }
-  &::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 8px; }
-}
 .catalog-button { cursor: pointer; text-decoration: none; }
 
 /* Hero carousel */
@@ -1705,4 +1640,19 @@ button {
 
   &:hover { width: 52px; background: $blue; color: #fff; }
   &:focus-visible { outline: 2px solid $cyan; outline-offset: 2px; }
+}
+
+/* Lucide icons that replaced emoji */
+.category-icon,
+.shipping-card__emoji svg { color: $blue; }
+.shipping-card__top,
+.footer svg.lucide-map-pin { vertical-align: middle; }
+.shipping-card__top svg,
+.footer svg.lucide-map-pin { display: inline-block; margin-right: 4px; vertical-align: -2px; }
+
+/* The registration calls to action are buttons, not links */
+button.btn--cyan {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
 }
