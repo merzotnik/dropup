@@ -3,15 +3,14 @@ import { Banknote, Box, FolderTree, Image, PackagePlus, Truck, Wallet } from 'lu
 import ProductCard from '../../components/ProductCard';
 import { can } from '../access';
 import { useCabinet } from '../CabinetContext';
-import { OWN } from '../demoData';
 import { financeSummary, money, orderStats, visibleTo } from '../helpers';
 import { EmptyState, Panel, StatCard } from '../ui';
 import CategoryIcon from '../../components/CategoryIcon';
 
 export default function Dashboard({ viewer, favorites, onToggleFavorite }) {
-  const { products, categories, banners, ...all } = useCabinet();
-  const orders = visibleTo(viewer, all.orders, OWN);
-  const transactions = visibleTo(viewer, all.transactions, OWN);
+  const { products, categories, banners, records } = useCabinet();
+  const orders = visibleTo(viewer, records.orders);
+  const transactions = visibleTo(viewer, records.transactions);
   const stats = orderStats(orders);
   const finance = financeSummary(transactions, orders);
   const newOrders = orders.filter((order) => order.status === 'new').length;

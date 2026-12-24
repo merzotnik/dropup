@@ -15,6 +15,7 @@ const ICONS = {
 };
 
 export default function CabinetLayout({
+  demo,
   viewer, title, cartTotal, onCartOpen, onAccountOpen, roleSwitcher, children,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -109,7 +110,7 @@ export default function CabinetLayout({
               />
             </form>
           )}
-          <span className="cabinet__demo">Демо-дані</span>
+          {demo && <span className="cabinet__demo">Демо-дані</span>}
           {can(viewer, 'catalog') && (
             <button type="button" className="cabinet__cart" onClick={onCartOpen}>
               <ShoppingCart size={17} aria-hidden="true" />

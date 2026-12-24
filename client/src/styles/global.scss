@@ -1165,17 +1165,6 @@ button {
   color: #8d9bb5;
   font-size: 9px;
 }
-.footer__bottom > div {
-  display: flex;
-  gap: 7px;
-}
-.footer__bottom b {
-  padding: 5px 8px;
-  border-radius: 5px;
-  color: #d5def0;
-  background: #17294a;
-  font-size: 8px;
-}
 .toast-hint {
   position: fixed;
   right: 15px;
@@ -1295,10 +1284,6 @@ button {
   // Signing in must stay reachable on phones
   .header-action--account {
     display: grid;
-  }
-  .mobile-menu {
-    display: block;
-    color: $heading;
   }
   .hero-grid {
     grid-template-columns: 1fr;

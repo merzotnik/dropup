@@ -78,12 +78,6 @@ export default function Footer() {
       </div>
       <div className="container footer__bottom">
         <span>© 2026 DropUp. Усі права захищено.</span>
-        <div>
-          <b>VISA</b>
-          <b>Mastercard</b>
-          <b>Apple Pay</b>
-          <b>Google Pay</b>
-        </div>
       </div>
     </footer>
   );

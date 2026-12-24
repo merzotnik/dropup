@@ -1,5 +1,6 @@
-import { Heart, UserRound, ShoppingCart, Menu } from 'lucide-react';
+import { Heart, UserRound, ShoppingCart } from 'lucide-react';
 import CatalogMenu from './CatalogMenu';
+import MobileMenu from './MobileMenu';
 import { Link } from 'react-router-dom';
 import SearchBox from './SearchBox';
 import logo from '../assets/logo.PNG';
@@ -66,9 +67,7 @@ export default function Header({
               </span>
               <small>Кошик</small>
             </button>
-            <button className="mobile-menu">
-              <Menu />
-            </button>
+            <MobileMenu />
           </div>
         </div>
       </header>

@@ -1,0 +1,138 @@
+@use '../../styles/variables' as *;
+
+.checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+
+  &__back { display: inline-flex; gap: 6px; align-items: center; justify-self: start; color: $muted; text-decoration: none; }
+  &__form { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 16px; }
+
+  &__step + &__step { margin-top: 24px; padding-top: 20px; border-top: 1px solid $line; }
+
+  &__heading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 0 0 14px;
+    color: $heading;
+    font-size: 16px;
+
+    span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: $blue; color: #fff; font-size: 13px; }
+    small { color: $muted; font-size: 12px; font-weight: 400; }
+  }
+
+  &__label { margin: 14px 0 8px; color: $muted; font-size: 13px; font-weight: 700; }
+  &__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+
+  &__option {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 14px;
+    border: 1px solid $line;
+    border-radius: 12px;
+    cursor: pointer;
+
+    input { position: absolute; opacity: 0; pointer-events: none; }
+    > svg { color: $blue; }
+    > span { display: grid; gap: 3px; }
+    b { color: $heading; font-size: 13px; }
+    small { color: $muted; font-size: 12px; }
+    em { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: rgba($cyan, 0.16); color: $cyan; font-size: 10px; font-style: normal; white-space: nowrap; }
+    > i { display: grid; place-items: center; width: 20px; height: 20px; border: 1px solid $line; border-radius: 50%; }
+
+    &--active { border-color: $blue; background: rgba($blue, 0.08); }
+    &--active > i { border-color: $blue; background: $blue; color: #fff; }
+    &:focus-within { outline: 2px solid $cyan; outline-offset: 2px; }
+  }
+
+  div.checkout__option { cursor: default; }
+
+  &__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); align-items: start; gap: 12px; margin-top: 12px; }
+  .cab-field { margin-top: 4px; }
+  [aria-invalid='true'] { border-color: $danger; }
+  &__comment { width: 100%; resize: vertical; }
+  &__error { display: block; color: $danger; font-size: 12px; }
+
+  &__edit { display: inline-flex; gap: 6px; align-items: center; }
+  &__items { display: grid; gap: 14px; margin: 0 0 8px; padding: 0 0 14px; border-bottom: 1px solid $line; list-style: none; }
+
+  &__item {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 8px 12px;
+
+    > img, > svg { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; }
+    > div { display: grid; gap: 3px; }
+    b { font-size: 12px; }
+    small { color: $muted; font-size: 11px; }
+    label { grid-column: 1 / -1; }
+    > strong { grid-column: 1 / -1; text-align: right; }
+  }
+
+  &__totals {
+    margin: 0;
+
+    div { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; font-size: 13px; }
+    dt { color: $muted; }
+    dd { margin: 0; font-weight: 700; text-align: right; }
+    .checkout__pay { color: $heading; font-size: 17px; }
+  }
+
+  &__earning {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    padding: 14px;
+    border-radius: 10px;
+    background: rgba($cyan, 0.12);
+    font-size: 13px;
+    font-weight: 700;
+
+    b { color: $cyan; font-size: 18px; }
+  }
+
+  &__secure {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 12px;
+    border: 1px solid rgba($blue, 0.5);
+    border-radius: 10px;
+
+    svg { flex: none; color: $blue; }
+    span { display: grid; gap: 2px; font-size: 12px; }
+    small { color: $muted; }
+  }
+
+  &__submit, &__again { width: 100%; padding: 13px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+  &__submit:disabled, &__again:disabled { opacity: 0.6; cursor: wait; }
+  &__submit { border: 0; background: linear-gradient(90deg, $blue, $cyan); color: #fff; }
+  &__again { display: grid; margin-top: 8px; padding: 8px; border: 1px solid $blue; background: transparent; color: $blue; small { color: $muted; font-weight: 400; } }
+  &__note { display: flex; gap: 8px; color: $muted; font-size: 11px; svg { flex: none; } }
+
+  &__success {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 0;
+    padding: 14px;
+    border: 1px solid $cyan;
+    border-radius: 12px;
+    color: $heading;
+
+    svg { color: $cyan; }
+    a { color: $blue; font-weight: 700; }
+  }
+
+  &__to-catalog { text-decoration: none; }
+}
+
+@media (min-width: 1100px) {
+  .checkout__form { grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr); }
+}

@@ -1,0 +1,78 @@
+@use './variables' as *;
+
+// Above the theme button and the snow, below modal windows
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+
+  &__backdrop { position: absolute; inset: 0; border: 0; background: rgba($navy, 0.6); }
+
+  &__panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(360px, 86%);
+    padding: 12px;
+    overflow-y: auto;
+    background: $surface;
+    color: $text;
+    animation: drawer-in 0.2s ease-out;
+  }
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 8px 12px;
+    border-bottom: 1px solid $line;
+    color: $heading;
+    font-size: 17px;
+  }
+
+  &__close { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  &__list { margin: 8px 0 0; padding: 0; list-style: none; }
+
+  &__link {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-height: 52px;
+    padding: 6px 8px;
+    border-radius: 12px;
+    color: $heading;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover, &:focus-visible { background: $soft; }
+  }
+
+  &__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: $soft;
+    color: $blue;
+  }
+
+  &__arrow { flex: none; margin-left: auto; color: $muted; }
+}
+
+@keyframes drawer-in {
+  from { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer__panel { animation: none; }
+}
+
+// Touch screens have no hover, so the burger replaces the catalog dropdown.
+// The header is dark in both themes.
+@media (max-width: 1024px) {
+  .header .catalog-menu { display: none; }
+  .header .mobile-menu { display: block; padding: 6px; border: 0; background: none; color: #fff; cursor: pointer; }
+}

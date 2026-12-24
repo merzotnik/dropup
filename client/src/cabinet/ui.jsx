@@ -117,26 +117,28 @@ export function DataTable({ columns, rows, sizes = [10, 25, 50] }) {
   return (
     <>
       {pager.items.length ? (
-        <table className="cab-table">
-          <thead>
-            <tr>
-              {columns.map((column) => (
-                <th key={column.key}>{column.label}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {pager.items.map((row) => (
-              <tr key={row.id ?? row.name}>
+        <div className="cab-table-wrap">
+          <table className="cab-table">
+            <thead>
+              <tr>
                 {columns.map((column) => (
-                  <td key={column.key} data-label={column.label}>
-                    {column.render ? column.render(row) : row[column.key]}
-                  </td>
+                  <th key={column.key}>{column.label}</th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {pager.items.map((row) => (
+                <tr key={row.id ?? row.name}>
+                  {columns.map((column) => (
+                    <td key={column.key} data-label={column.label}>
+                      {column.render ? column.render(row) : row[column.key]}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       ) : (
         <EmptyState />
       )}

@@ -3,7 +3,7 @@ import { X, Trash2 } from 'lucide-react';
 import '../styles/CartModal.scss';
 import CategoryIcon from './CategoryIcon';
 
-export default function CartModal({ isOpen, items, onClose, onChangeQuantity, onRemove }) {
+export default function CartModal({ isOpen, items, onClose, onChangeQuantity, onRemove, onCheckout }) {
   // Close on Escape and lock page scroll while the modal is open
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -79,6 +79,11 @@ export default function CartModal({ isOpen, items, onClose, onChangeQuantity, on
           <div className="cart-modal__total">
             Всього: <b>{total.toLocaleString('uk-UA')} грн</b>
           </div>
+          {items.length > 0 && (
+            <button className="cart-modal__checkout" type="button" onClick={onCheckout}>
+              Оформити замовлення
+            </button>
+          )}
         </div>
       </div>
     </div>

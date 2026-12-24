@@ -73,14 +73,24 @@
   &__remove { border: 0; background: transparent; color: $muted; cursor: pointer; &:hover { color: #d33; } }
 
   &__footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  &__back {
+  &__back, &__checkout {
     padding: 12px 22px;
-    border: 0;
     border-radius: 999px;
-    background: linear-gradient(90deg, $blue, $cyan);
-    color: #fff;
     font-weight: 700;
     cursor: pointer;
+  }
+  &__back {
+    border: 1px solid $blue;
+    background: transparent;
+    color: $blue;
+
+    &:hover { background: rgba($blue, 0.1); }
+  }
+  &__checkout {
+    flex-basis: 100%;
+    border: 0;
+    background: linear-gradient(90deg, $blue, $cyan);
+    color: #fff;
 
     &:hover { filter: brightness(1.07); }
   }

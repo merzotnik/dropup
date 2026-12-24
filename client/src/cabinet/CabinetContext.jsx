@@ -1,18 +1,37 @@
-import { createContext, useContext, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 import { useCatalog } from '../data/CatalogContext';
 import { banners as initialBanners } from '../data/banners';
+import { getOrders, getTransactions } from '../data/ordersApi';
 import * as demo from './demoData';
 
 const CabinetContext = createContext(null);
+const noRecords = { userId: null, orders: [], transactions: [], error: '' };
 
-// Demo state: edits live until the page is reloaded and never reach the public site
+// Orders and transactions come from the server. The rest is demo state until it has a backend.
 export function CabinetProvider({ children }) {
   const catalog = useCatalog();
   const [editedProducts, setProducts] = useState(null);
   const [editedCategories, setCategories] = useState(null);
   const [banners, setBanners] = useState(initialBanners);
-  const [orders, setOrders] = useState(demo.orders);
   const [users, setUsers] = useState(demo.users);
+  const [records, setRecords] = useState(noRecords);
+  const latestLoad = useRef(0);
+
+  const loadRecords = useCallback(async (user) => {
+    const load = ++latestLoad.current;
+    try {
+      const [orders, transactions] = await Promise.all([
+        getOrders(),
+        // Managers have no access to money
+        user.role === 'manager' ? [] : getTransactions(),
+      ]);
+      if (load === latestLoad.current) setRecords({ userId: user.id, orders, transactions, error: '' });
+    } catch (err) {
+      if (load !== latestLoad.current) return;
+      // Another user's records are never kept on the screen
+      setRecords((current) => ({ ...(current.userId === user.id ? current : noRecords), error: err.message }));
+    }
+  }, []);
 
   const products = editedProducts ?? catalog.products;
   const categories = editedCategories ?? catalog.categories;
@@ -20,10 +39,10 @@ export function CabinetProvider({ children }) {
   const value = useMemo(
     () => ({
       products, setProducts, categories, setCategories, banners, setBanners,
-      orders, setOrders, users, setUsers, transactions: demo.transactions,
+      users, setUsers, records, loadRecords,
       loading: catalog.loading,
     }),
-    [products, categories, banners, orders, users, catalog.loading],
+    [products, categories, banners, users, records, loadRecords, catalog.loading],
   );
 
   return <CabinetContext.Provider value={value}>{children}</CabinetContext.Provider>;

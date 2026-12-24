@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { CircleX, Clock, PackageCheck, Plus, Undo2 } from 'lucide-react';
 import { useCabinet } from '../CabinetContext';
-import { OWN } from '../demoData';
-import { chartPoints, money, orderStats, visibleTo } from '../helpers';
+import { chartPoints, money, orderStats, productTotals, todayIso, visibleTo } from '../helpers';
 import { Chips, EmptyState, Panel, StatCard } from '../ui';
 
 const PERIODS = [
@@ -27,14 +26,28 @@ const toIso = (time) => new Date(time).toISOString().slice(0, 10);
 
 // Every day of the period, oldest first
 function periodDays(period, orders) {
-  const today = Date.parse(toIso(Date.now()));
+  const today = Date.parse(todayIso());
   const oldest = Math.min(today, ...orders.map((order) => Date.parse(order.date)));
   const length = period === 'all' ? (today - oldest) / DAY_MS + 1 : Number(period);
   return Array.from({ length }, (_, i) => toIso(today - (length - 1 - i) * DAY_MS));
 }
 
+function ProductTotals({ rows }) {
+  if (!rows.length) return <EmptyState text="Немає даних за вибраний період" />;
+  return (
+    <ol className="cab-totals">
+      {rows.slice(0, 5).map((row) => (
+        <li key={row.productId}>
+          <span>{row.name}</span>
+          <b>{row.quantity} шт</b>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export default function Statistics({ viewer }) {
-  const orders = visibleTo(viewer, useCabinet().orders, OWN);
+  const orders = visibleTo(viewer, useCabinet().records.orders);
   const [period, setPeriod] = useState('30');
   const [unit, setUnit] = useState('count');
   const [shown, setShown] = useState('all');
@@ -107,11 +120,11 @@ export default function Statistics({ viewer }) {
           </div>
         </Panel>
       </div>
-      <Panel title="Топ товари" subtitle="Найкращі товари за вибраний період">
-        <EmptyState text="Немає даних за вибраний період" />
+      <Panel title="Топ товари" subtitle="Викуплені за вибраний період">
+        <ProductTotals rows={productTotals(inPeriod, ['done'])} />
       </Panel>
-      <Panel title="Проблемні товари" subtitle="Товари, які потребують уваги">
-        <EmptyState text="Немає даних за вибраний період" />
+      <Panel title="Проблемні товари" subtitle="Відмови та повернення за вибраний період">
+        <ProductTotals rows={productTotals(inPeriod, ['cancelled', 'returned'])} />
       </Panel>
     </>
   );

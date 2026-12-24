@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Banknote, CircleMinus, Truck, Wallet } from 'lucide-react';
 import { useCabinet } from '../CabinetContext';
-import { FINANCE_TABS, OWN } from '../demoData';
+import { FINANCE_TABS } from '../demoData';
 import { financeSummary, formatDate, money, visibleTo } from '../helpers';
 import { Chips, DataTable, Panel, StatCard } from '../ui';
 
@@ -9,9 +9,13 @@ const TABS = [...FINANCE_TABS, { key: 'history', label: 'Історія бала
 const typeLabel = (type) => FINANCE_TABS.find((tab) => tab.key === type).label;
 
 export default function Finance({ viewer }) {
-  const all = useCabinet();
-  const transactions = visibleTo(viewer, all.transactions, OWN);
-  const orders = visibleTo(viewer, all.orders, OWN);
+  const { records } = useCabinet();
+  const transactions = visibleTo(viewer, records.transactions).map((item) => ({
+    ...item,
+    note: item.orderId ? `Замовлення №${item.orderId}` : 'Поповнення балансу',
+    status: item.type === 'payment' ? 'Списано' : 'Зараховано',
+  }));
+  const orders = visibleTo(viewer, records.orders);
   const own = viewer.role === 'dropshipper';
   const [tab, setTab] = useState('history');
   const [search, setSearch] = useState('');

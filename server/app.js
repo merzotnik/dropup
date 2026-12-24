@@ -1,5 +1,6 @@
 import express from 'express';
 import { createAuthRouter } from './auth/routes.js';
+import { createOrdersRouter } from './orders/routes.js';
 
 // Builds the app around a database pool, so tests can pass their own
 export function createApp({ pool, limits }) {
@@ -34,6 +35,7 @@ export function createApp({ pool, limits }) {
   });
 
   app.use('/api/auth', createAuthRouter({ pool, limits }));
+  app.use('/api', createOrdersRouter({ pool }));
 
   // Express 5 passes errors from async routes here
   app.use((err, req, res, next) => {

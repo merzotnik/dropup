@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Routes, Route, useNavigate } from 'react-router-dom';
 import ProductPage from './pages/ProductPage';
 import CatalogPage from './pages/CatalogPage';
@@ -22,6 +22,8 @@ export default function App() {
   const [isFavoritesOpen, setIsFavoritesOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState('login');
+  // Set when a guest pressed "checkout": continue there after signing in
+  const wantsCheckout = useRef(false);
   const [user, setUser] = useState(null);
   const [authChecked, setAuthChecked] = useState(false);
   const navigate = useNavigate();
@@ -39,6 +41,8 @@ export default function App() {
   const handleAuthorize = (nextUser) => {
     setUser(nextUser);
     setIsAuthOpen(false);
+    if (wantsCheckout.current) navigate('/cabinet/checkout');
+    wantsCheckout.current = false;
   };
   const handleLogout = () => {
     setUser(null);
@@ -75,6 +79,13 @@ export default function App() {
   const handleRemove = (id) =>
     setCartItems((items) => items.filter((item) => item.product.id !== id));
   const closeCart = () => setIsCartOpen(false);
+  const handleCheckout = () => {
+    closeCart();
+    if (user) return navigate('/cabinet/checkout');
+    wantsCheckout.current = true;
+    setAuthMode('login');
+    return setIsAuthOpen(true);
+  };
 
   const openAuth = (mode) => {
     if (user) return navigate('/cabinet');
@@ -113,6 +124,8 @@ export default function App() {
                 authChecked={authChecked}
                 cartTotal={cartItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0)}
                 onAccountOpen={() => setIsAuthOpen(true)}
+                cartItems={cartItems}
+                onClearCart={() => setCartItems([])}
               />
             }
           />
@@ -124,12 +137,16 @@ export default function App() {
         onClose={closeCart}
         onChangeQuantity={handleChangeQuantity}
         onRemove={handleRemove}
+        onCheckout={handleCheckout}
       />
       <AuthModal
         isOpen={isAuthOpen}
         initialMode={authMode}
         user={user}
-        onClose={() => setIsAuthOpen(false)}
+        onClose={() => {
+          wantsCheckout.current = false;
+          setIsAuthOpen(false);
+        }}
         onAuthorize={handleAuthorize}
         onLogout={handleLogout}
       />

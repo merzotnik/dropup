@@ -47,3 +47,45 @@ CREATE TABLE IF NOT EXISTS sessions (
   expires_at TIMESTAMPTZ NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Item names and prices are copied, so an order never changes with the catalog
+CREATE TABLE IF NOT EXISTS orders (
+  id          INTEGER GENERATED ALWAYS AS IDENTITY (START WITH 1001) PRIMARY KEY,
+  user_id     INTEGER NOT NULL REFERENCES users (id),
+  request_key UUID NOT NULL,
+  status      TEXT NOT NULL DEFAULT 'new'
+              CHECK (status IN ('new', 'accepted', 'sent', 'done', 'returned', 'cancelled')),
+  ttn         TEXT NOT NULL,
+  delivery    JSONB NOT NULL,
+  customer    TEXT NOT NULL,
+  phone       TEXT NOT NULL,
+  payment     TEXT NOT NULL CHECK (payment IN ('cod', 'balance')),
+  comment     TEXT NOT NULL,
+  cost        NUMERIC(12, 2) NOT NULL,
+  total       NUMERIC(12, 2) NOT NULL,
+  profit      NUMERIC(12, 2) NOT NULL,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (user_id, request_key)
+);
+
+CREATE TABLE IF NOT EXISTS order_items (
+  order_id   INTEGER NOT NULL REFERENCES orders (id) ON DELETE CASCADE,
+  product_id INTEGER NOT NULL,
+  name       TEXT NOT NULL,
+  sku        TEXT,
+  price      NUMERIC(12, 2) NOT NULL,
+  sale_price NUMERIC(12, 2),
+  quantity   INTEGER NOT NULL CHECK (quantity > 0),
+  PRIMARY KEY (order_id, product_id)
+);
+
+-- The balance is never stored: it is the sum of these rows
+CREATE TABLE IF NOT EXISTS transactions (
+  id         INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  user_id    INTEGER NOT NULL REFERENCES users (id),
+  order_id   INTEGER REFERENCES orders (id),
+  type       TEXT NOT NULL
+             CHECK (type IN ('topup', 'payment', 'refund', 'earning', 'payout', 'writeoff')),
+  amount     NUMERIC(12, 2) NOT NULL CHECK (amount > 0),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
