@@ -816,6 +816,12 @@ button {
 .stock--preorder {
   color: #d18a20;
 }
+.stock--out {
+  color: $danger;
+}
+.stock--out i {
+  background: $danger;
+}
 .stock--preorder i {
   background: #efa92e;
 }
@@ -1472,9 +1478,14 @@ button {
     inset: 0;
   }
 
-  .favorite-button {
+  .favorite-button,
+  .product-tag {
     position: absolute;
     z-index: 2;
+  }
+  .product-card__photo {
+    position: relative;
+    z-index: 1;
   }
   /** */
   .profit b {

@@ -1,3 +1,4 @@
+import { isInStock } from '../data/availability';
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { X, Trash2 } from 'lucide-react';
@@ -55,8 +56,9 @@ export default function FavoritesModal({ isOpen, items, onClose, onRemove, onAdd
                   className="cart-modal__add"
                   type="button"
                   onClick={() => onAddToCart(product, 1)}
+                  disabled={!isInStock(product)}
                 >
-                  До замовлення
+                  {isInStock(product) ? 'До замовлення' : 'Немає'}
                 </button>
                 <button
                   className="cart-modal__remove"

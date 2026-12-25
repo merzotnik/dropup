@@ -19,7 +19,6 @@ const REVEAL_SELECTOR = [
   '.product-gallery',
   '.product-buy-card',
   '.product-information__content',
-  '.product-mini-card',
   '.product-related > h2',
   '.product-related-card',
 ].join(',');

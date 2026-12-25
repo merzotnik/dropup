@@ -86,6 +86,7 @@
 
     &:hover { background: rgba($blue, 0.1); }
   }
+  &__add:disabled { opacity: 0.5; cursor: not-allowed; }
   &__checkout {
     flex-basis: 100%;
     border: 0;

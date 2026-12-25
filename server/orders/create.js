@@ -7,12 +7,15 @@ export const BALANCE_SQL = `SELECT COALESCE(SUM(
 // Takes drop prices from the catalog and computes the money of the order
 async function price(client, order) {
   const { rows } = await client.query(
-    'SELECT id, name, sku, price::float8, stock FROM products WHERE id = ANY($1)',
+    'SELECT id, name, sku, price::float8, stock, available FROM products WHERE id = ANY($1)',
     [order.items.map((item) => item.productId)],
   );
   const lines = order.items.map((item) => {
     const product = rows.find((row) => row.id === item.productId);
     if (!product) throw new OrderError('Одного з товарів більше немає в каталозі. Оновіть кошик');
+    if (!product.available || product.stock === 0) {
+      throw new OrderError(`Товару «${product.name}» немає в наявності`);
+    }
     if (product.stock !== null && item.quantity > product.stock) {
       throw new OrderError(`Товару «${product.name}» є лише ${product.stock} шт`);
     }

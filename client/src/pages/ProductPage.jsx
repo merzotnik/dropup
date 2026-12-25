@@ -4,6 +4,9 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { useCatalog } from '../data/CatalogContext';
 import CategoryIcon from '../components/CategoryIcon';
+import { isInStock } from '../data/availability';
+import Lightbox from '../components/Lightbox';
+import ProductDescription from '../components/ProductDescription';
 import { Heart } from 'lucide-react';
 import '../styles/ProductPage.scss';
 
@@ -39,11 +42,13 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0,
     : [];
 
   const [activeImage, setActiveImage] = useState(0);
+  const [viewerOpen, setViewerOpen] = useState(false);
 
   // При переході на інший товар: нагору, і скидаємо локальний стан
   useEffect(() => {
     window.scrollTo(0, 0);
     setActiveImage(0);
+    setViewerOpen(false);
   }, [slug]);
 
   const relatedProducts = useMemo(() => {
@@ -106,14 +111,6 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0,
   const price = Number(product.price ?? 0);
   const sku = product.sku ?? `DP-${String(product.id).padStart(4, '0')}`;
 
-  const stockLabel =
-    product.stockLabel ??
-    (product.stock === 0
-      ? 'Немає в наявності'
-      : `${product.preorder ? 'Закінчується' : 'В наявності'}${
-          product.stock != null ? ` · ${product.stock} шт` : ''
-        }`);
-
   const handleAddToCart = () => {
     onAddToCart?.(product, 1);
   };
@@ -138,7 +135,14 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0,
             <div className="product-gallery">
               <div className="product-gallery__main">
                 {images[activeImage] ? (
-                  <img src={images[activeImage]} alt={productName} />
+                  <button
+                    type="button"
+                    className="product-gallery__open"
+                    onClick={() => setViewerOpen(true)}
+                    aria-label="Відкрити фото на весь екран"
+                  >
+                    <img src={images[activeImage]} alt={productName} />
+                  </button>
                 ) : (
                   <div
                     className={`product-gallery__placeholder ${
@@ -173,11 +177,6 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0,
             </div>
 
             <aside className="product-buy-card">
-              {/* <div className="product-stock">
-                <span className="product-stock__dot" />
-                {stockLabel}
-              </div> */}
-
               <div className="product-sku">Артикул: {sku}</div>
 
               <h1>{productName}</h1>
@@ -190,8 +189,8 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0,
               </div>
 
               <div className="product-buy-actions">
-                <button className="product-button" type="button" onClick={handleAddToCart}>
-                  Додати до замовлення
+                <button className="product-button" type="button" onClick={handleAddToCart} disabled={!isInStock(product)}>
+                  {isInStock(product) ? 'Додати до замовлення' : 'Немає в наявності'}
                 </button>
                 <button
                   className={`product-favorite ${isFavorite ? 'is-active' : ''}`}
@@ -222,27 +221,8 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0,
           <section className="product-information">
             <div className="product-information__content">
               <h2>Опис товару</h2>
-              {product.description ? (
-                <p>{product.description}</p>
-              ) : (
-                <p>Опис цього товару буде додано найближчим часом.</p>
-              )}
+              <ProductDescription text={product.description} />
             </div>
-
-            <aside className="product-mini-card">
-              {images[0] ? (
-                <img src={images[0]} alt="" />
-              ) : (
-                <CategoryIcon category={product.category} size={48} />
-              )}
-              <div>
-                <strong>{productName}</strong>
-                <span>{price.toLocaleString('uk-UA')} грн</span>
-                <button type="button" className="product-button" onClick={handleAddToCart}>
-                  Додати до замовлення
-                </button>
-              </div>
-            </aside>
           </section>
 
           {/* Схожі товари */}
@@ -281,6 +261,16 @@ export default function ProductPage({ products = [], onAddToCart, cartCount = 0,
       </main>
 
       <Footer />
+
+      {viewerOpen && (
+        <Lightbox
+          images={images}
+          index={activeImage}
+          alt={productName}
+          onChange={setActiveImage}
+          onClose={() => setViewerOpen(false)}
+        />
+      )}
     </>
   );
 }

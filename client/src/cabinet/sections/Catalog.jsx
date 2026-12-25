@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Minus, Plus, ShoppingCart } from 'lucide-react';
 import ProductCard from '../../components/ProductCard';
+import { isInStock } from '../../data/availability';
 import { useCabinet } from '../CabinetContext';
 import { Chips, EmptyState, Pager, Panel, usePagination } from '../ui';
 
@@ -26,7 +27,7 @@ function Buy({ product, onAddToCart }) {
           <Plus size={14} />
         </button>
       </div>
-      <button type="button" className="cab-buy__add" aria-label="Додати до кошика" onClick={() => onAddToCart(product, quantity)}>
+      <button type="button" className="cab-buy__add" aria-label="Додати до кошика" disabled={!isInStock(product)} onClick={() => onAddToCart(product, quantity)}>
         <ShoppingCart size={16} />
       </button>
     </div>

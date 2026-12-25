@@ -36,13 +36,20 @@ export function CabinetProvider({ children }) {
   const products = editedProducts ?? catalog.products;
   const categories = editedCategories ?? catalog.categories;
 
+  // The catalog holds the saved value; demo edits keep their own copy of the list
+  const { updateProduct } = catalog;
+  const saveAvailability = useCallback((id, changes) => {
+    updateProduct(id, changes);
+    setProducts((list) => list?.map((p) => (p.id === id ? { ...p, ...changes } : p)) ?? list);
+  }, [updateProduct]);
+
   const value = useMemo(
     () => ({
       products, setProducts, categories, setCategories, banners, setBanners,
-      users, setUsers, records, loadRecords,
+      users, setUsers, records, loadRecords, saveAvailability,
       loading: catalog.loading,
     }),
-    [products, categories, banners, users, records, loadRecords, catalog.loading],
+    [products, categories, banners, users, records, loadRecords, saveAvailability, catalog.loading],
   );
 
   return <CabinetContext.Provider value={value}>{children}</CabinetContext.Provider>;

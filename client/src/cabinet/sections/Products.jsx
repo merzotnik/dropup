@@ -3,11 +3,12 @@ import { useSearchParams } from 'react-router-dom';
 import { useCabinet } from '../CabinetContext';
 import { money } from '../helpers';
 import { DataTable, Panel } from '../ui';
+import Availability from './Availability';
 
 const emptyForm = { id: null, name: '', sku: '', category: '', price: '', image: '', description: '' };
 
 export default function Products() {
-  const { products, categories, setProducts } = useCabinet();
+  const { products, categories, setProducts, saveAvailability } = useCabinet();
   const [params] = useSearchParams();
   const [form, setForm] = useState(null);
   const [error, setError] = useState('');
@@ -62,6 +63,12 @@ export default function Products() {
     { key: 'sku', label: 'Артикул' },
     { key: 'category', label: 'Категорія' },
     { key: 'price', label: 'Ціна дропу', render: (row) => money(row.price) },
+    {
+      key: 'availability',
+      label: 'Наявність',
+      render: (row) =>
+        row.demo ? '—' : <Availability key={row.id} product={row} onSaved={saveAvailability} />,
+    },
     {
       key: 'edit',
       label: 'Дії',

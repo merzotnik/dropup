@@ -19,7 +19,7 @@
 //         <span className="product-emoji">{product.icon}</span>
 //       </div>
 //       <div className="product-card__body">
-//         <div className={`stock ${product.preorder ? 'stock--preorder' : ''}`}>
+//         <div className={`stock ${!inStock ? 'stock--out' : product.preorder ? 'stock--preorder' : ''}`}>
 //           <i />
 //           {product.preorder ? 'Закінчується' : 'В наявності'} · {product.stock} шт
 //         </div>
@@ -50,18 +50,15 @@ import { Link } from 'react-router-dom';
 import { Heart } from 'lucide-react';
 import '../styles/product-photo.scss';
 import CategoryIcon from './CategoryIcon';
+import { isInStock } from '../data/availability';
 
 export default function ProductCard({ product, favorite, onToggleFavorite }) {
   const productUrl = `/product/${product.slug ?? product.id}`;
 
-  // "In stock · 12 pcs"; the count is omitted when it is unknown
-  const stockText =
-    product.stockLabel ??
-    (product.stock === 0
-      ? 'Немає в наявності'
-      : `${product.preorder ? 'Закінчується' : 'В наявності'}${
-          product.stock != null ? ` · ${product.stock} шт` : ''
-        }`);
+  const inStock = isInStock(product);
+  const stockText = !inStock
+    ? 'Немає в наявності'
+    : (product.stockLabel ?? (product.preorder ? 'Закінчується' : 'В наявності'));
 
   return (
     <article className="product-card">

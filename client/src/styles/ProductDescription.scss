@@ -1,0 +1,68 @@
+@use 'variables' as *;
+
+.description {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+
+  // A long text without a table flows into two columns, so the wide block stays readable
+  &--long &__prose { columns: 2 380px; column-gap: 48px; }
+
+  &__text {
+    margin: 0 0 14px;
+    font-size: inherit;
+
+    &:first-child { color: $text; font-size: 17px; line-height: 1.7; }
+  }
+
+  &__heading {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin: 24px 0 12px;
+    color: $heading;
+    font-size: 16px;
+    break-after: avoid;
+
+    &::before { content: ''; flex: none; width: 4px; height: 18px; border-radius: 4px; background: linear-gradient($blue, $cyan); }
+    &:first-child { margin-top: 0; }
+  }
+
+  &__list {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+
+    li {
+      position: relative;
+      padding-left: 22px;
+      break-inside: avoid;
+
+      &::before { content: ''; position: absolute; top: 0.6em; left: 4px; width: 7px; height: 7px; border-radius: 50%; background: $cyan; }
+    }
+  }
+
+  &__specs { display: grid; gap: 20px; }
+  &__group { padding: 20px; border: 1px solid $line; border-radius: 14px; background: $soft; }
+
+  &__table {
+    margin: 0;
+    font-size: 14px;
+
+    div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 9px 0; border-bottom: 1px solid $line; }
+    div:last-child { border-bottom: 0; padding-bottom: 0; }
+    dt { color: $muted; }
+    dd { margin: 0; color: $heading; font-weight: 600; text-align: right; }
+  }
+}
+
+@media (min-width: 900px) {
+  .description--split { grid-template-columns: minmax(0, 1.4fr) minmax(300px, 1fr); }
+  // Only a table: two groups or a wide table split into columns
+  .description:not(:has(.description__prose)) .description__table { columns: 2; column-gap: 40px; }
+}

@@ -1,6 +1,7 @@
 import express from 'express';
 import { createAuthRouter } from './auth/routes.js';
 import { createOrdersRouter } from './orders/routes.js';
+import { createProductsRouter } from './products/routes.js';
 
 // Builds the app around a database pool, so tests can pass their own
 export function createApp({ pool, limits }) {
@@ -20,7 +21,7 @@ export function createApp({ pool, limits }) {
     const { rows } = await pool.query(
       `SELECT id, slug, sku, name, category,
               price::float8, old_price::float8 AS "oldPrice", margin::float8, stock,
-              tag, icon, image, images, description, specifications, tone, hit, preorder
+              tag, icon, image, images, description, specifications, tone, hit, preorder, available
        FROM products
        ORDER BY id`,
     );
@@ -35,6 +36,7 @@ export function createApp({ pool, limits }) {
   });
 
   app.use('/api/auth', createAuthRouter({ pool, limits }));
+  app.use('/api', createProductsRouter({ pool }));
   app.use('/api', createOrdersRouter({ pool }));
 
   // Express 5 passes errors from async routes here

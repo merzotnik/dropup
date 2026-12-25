@@ -25,7 +25,7 @@ try {
     'tag', 'icon', 'image', 'images', 'description', 'specifications', 'tone', 'hit', 'preorder',
   ];
   const placeholders = columns.map((_, i) => `$${i + 1}`).join(', ');
-  const updates = columns.slice(1).map((c) => `${c} = EXCLUDED.${c}`).join(', ');
+  const updates = columns.slice(1).filter((c) => c !== 'stock').map((c) => `${c} = EXCLUDED.${c}`).join(', ');
 
   for (const p of products) {
     await client.query(

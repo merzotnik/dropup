@@ -89,3 +89,6 @@ CREATE TABLE IF NOT EXISTS transactions (
   amount     NUMERIC(12, 2) NOT NULL CHECK (amount > 0),
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- "Out of stock" set by staff; the quantity in stock is kept
+ALTER TABLE products ADD COLUMN IF NOT EXISTS available BOOLEAN NOT NULL DEFAULT TRUE;

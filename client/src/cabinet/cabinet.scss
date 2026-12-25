@@ -519,3 +519,17 @@ $sidebar-width: 240px;
 .cab-table-wrap { overflow-x: auto; }
 
 .cab-order-payment { display: block; opacity: 0.7; }
+
+.cab-buy__add:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.cab-availability {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  align-items: center;
+
+  &__status { max-width: 170px; }
+  &__status--out { border-color: $danger; }
+  &__stock { width: 74px; }
+}

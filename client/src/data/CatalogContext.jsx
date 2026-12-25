@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 const CatalogContext = createContext({
   products: [],
@@ -39,7 +39,16 @@ export function CatalogProvider({ children }) {
     return () => controller.abort();
   }, []);
 
-  return <CatalogContext.Provider value={catalog}>{children}</CatalogContext.Provider>;
+  // Keeps the shop in step after a change saved in the cabinet
+  const updateProduct = useCallback((id, changes) => {
+    setCatalog((current) => ({
+      ...current,
+      products: current.products.map((p) => (p.id === id ? { ...p, ...changes } : p)),
+    }));
+  }, []);
+  const value = useMemo(() => ({ ...catalog, updateProduct }), [catalog, updateProduct]);
+
+  return <CatalogContext.Provider value={value}>{children}</CatalogContext.Provider>;
 }
 
 export const useCatalog = () => useContext(CatalogContext);
